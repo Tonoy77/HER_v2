@@ -1,6 +1,6 @@
 """Generate rebuilt Top-5, controls, local-potential, and RPA optical figures for v26:
-  - Supplement/figures/Fig8_top5_multidimensional.png
-  - Supplement/figures/Fig9_controls_potential_optics.png
+  - Supplement/figures/Fig7_top5_multidimensional.png
+  - Supplement/figures/Fig8_controls_potential_optics.png
   - Supplement/figures/FigS5_potential_1d_and_optics.png
 
 All values are read directly from real CSVs in Supplement/, Supplement/optics/,
@@ -127,7 +127,7 @@ def add_rainbow_vis(ax, alpha=0.22, show_text=False, text_y_frac=0.96, text_x=58
         )
 
 # ===========================================================================
-# FIGURE 8: Top-5 Multidimensional Evaluation (4x4x1 Ranked, No Radar Plot!)
+# FIGURE 7: Top-5 Multidimensional Evaluation (4x4x1 Ranked, No Radar Plot!)
 # ===========================================================================
 fig = plt.figure(figsize=(7.4, 7.9), facecolor="white")
 gs = gridspec.GridSpec(3, 6, figure=fig, height_ratios=[1.15, 1.0, 0.9], hspace=0.50, wspace=0.82,
@@ -285,12 +285,12 @@ for idx_v, (ch, arr, tvals, ylbl) in enumerate(violin_specs):
               handletextpad=0.25, borderpad=0.25, labelspacing=0.19)
     plabel(ax, ch, x=-0.30, y=1.06)
 
-fig.savefig(FIG_OUT / "Fig8_top5_multidimensional.png", dpi=300, facecolor="white")
+fig.savefig(FIG_OUT / "Fig7_top5_multidimensional.png", dpi=300, facecolor="white")
 plt.close(fig)
-print("Saved Fig8_top5_multidimensional.png")
+print("Saved Fig7_top5_multidimensional.png")
 
 # ===========================================================================
-# FIGURE 9: Controls, Dissolution, 2D Local Potential, and RPA Optics
+# FIGURE 8: Controls, Dissolution, 2D Local Potential, and RPA Optics
 # ===========================================================================
 fig = plt.figure(figsize=(7.4, 8.4), facecolor="white")
 gs = gridspec.GridSpec(3, 2, figure=fig, height_ratios=[1.05, 1.0, 0.95], hspace=0.45, wspace=0.36,
@@ -423,9 +423,9 @@ for col_i, (prefix, ylbl, ch) in enumerate([
     ax.legend(loc="upper right", fontsize=6.6, ncol=2, frameon=True, facecolor="white", framealpha=0.92)
     plabel(ax, ch, x=-0.19, y=1.04)
 
-fig.savefig(FIG_OUT / "Fig9_controls_potential_optics.png", dpi=300, facecolor="white")
+fig.savefig(FIG_OUT / "Fig8_controls_potential_optics.png", dpi=300, facecolor="white")
 plt.close(fig)
-print("Saved Fig9_controls_potential_optics.png")
+print("Saved Fig8_controls_potential_optics.png")
 
 # ===========================================================================
 # FIGURE S5: 1D Planar-Averaged V_loc(z) - E_F and Auxiliary RPA Optics
