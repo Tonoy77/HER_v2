@@ -1,7 +1,7 @@
 """Generate rebuilt Top-5, controls, local-potential, and RPA optical figures for v26:
   - Supplement/figures/Fig8_top5_multidimensional.png
   - Supplement/figures/Fig9_controls_potential_optics.png
-  - Supplement/figures/FigS6_potential_1d_and_optics.png
+  - Supplement/figures/FigS5_potential_1d_and_optics.png
 
 All values are read directly from real CSVs in Supplement/, Supplement/optics/,
 and Supplement/locpot/. Finalists are selected by the uniform criterion
@@ -428,7 +428,7 @@ plt.close(fig)
 print("Saved Fig9_controls_potential_optics.png")
 
 # ===========================================================================
-# FIGURE S6: 1D Planar-Averaged V_loc(z) - E_F and Auxiliary RPA Optics
+# FIGURE S5: 1D Planar-Averaged V_loc(z) - E_F and Auxiliary RPA Optics
 # ===========================================================================
 fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.4), facecolor="white")
 plt.subplots_adjust(left=0.12, right=0.97, top=0.93, bottom=0.11, wspace=0.34, hspace=0.40)
@@ -470,6 +470,6 @@ for ax, pref, ylbl, ch, ylim_s, leg_loc in [
               columnspacing=0.7, handlelength=1.45)
     plabel(ax, ch, x=-0.18, y=1.05)
 
-fig.savefig(FIG_OUT / "FigS6_potential_1d_and_optics.png", dpi=300, facecolor="white")
+fig.savefig(FIG_OUT / "FigS5_potential_1d_and_optics.png", dpi=300, facecolor="white")
 plt.close(fig)
-print("Saved FigS6_potential_1d_and_optics.png")
+print("Saved FigS5_potential_1d_and_optics.png")
