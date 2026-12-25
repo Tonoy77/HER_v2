@@ -220,10 +220,14 @@ for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
     ax.plot(rx, ry, color=C_RANK[i], lw=lw, zorder=zo, label=f"#{i+1} {lb} ({dg:+.3f} eV)")
 ax.plot(rx, [0.0, 0.0, -0.090, -0.090, 0.0, 0.0], color="#111111", ls=(0, (3, 2)), lw=1.35, zorder=5,
         label="Pt(111) lit. (−0.090 eV)")
-ax.set_xticks([0.42, 1.57, 2.72])
-ax.set_xticklabels([r"H$^+$ + e$^-$", "H*", r"$\frac{1}{2}$H$_2$"], fontsize=8.5)
+ax.set_xticks([])
+ax.set_xlabel("Reaction coordinate")
+ax.set_xlim(-0.08, 3.23)
 ax.set_ylabel(r"$\Delta G$ (eV)")
-ax.set_ylim(-0.185, 0.058)
+ax.set_ylim(-0.185, 0.062)
+ax.text(0.425, 0.010, r"$\mathrm{H}^+ + \mathrm{e}^-$", ha="center", va="bottom", fontsize=8.3, color="#111111")
+ax.text(1.575, 0.023, r"$\mathrm{H}^*$", ha="center", va="bottom", fontsize=8.3, color="#111111")
+ax.text(2.725, 0.010, r"$\frac{1}{2}\mathrm{H}_2$", ha="center", va="bottom", fontsize=8.3, color="#111111")
 ax.axhline(0.0, color="#888888", lw=0.5, zorder=1)
 ax.legend(loc="lower center", ncol=2, frameon=True, facecolor="white", framealpha=0.94, fontsize=5.8,
           columnspacing=1.0, handlelength=1.8, borderpad=0.35)
