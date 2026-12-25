@@ -383,10 +383,10 @@ for col_i, (sys_k, title_lbl, ch) in enumerate([
     X = sl["x_A"].values.reshape((ngx, ngy))
     Y = sl["y_A"].values.reshape((ngx, ngy))
     V = sl["V_minus_EF_eV"].values.reshape((ngx, ngy))
-    cf = ax.tricontourf(X.ravel(), Y.ravel(), V.ravel(), levels=24, cmap="viridis")
-    ax.tricontour(X.ravel(), Y.ravel(), V.ravel(), levels=7, colors="white", linewidths=0.35, alpha=0.55)
+    cf = ax.tricontourf(X.ravel(), Y.ravel(), V.ravel(), levels=24, cmap="inferno")
+    ax.tricontour(X.ravel(), Y.ravel(), V.ravel(), levels=7, colors="white", linewidths=0.35, alpha=0.50)
     m1, m2 = sys_k.split("_")[:2]
-    for el, mk, clr, sz in [("Si", "o", "#CCCCCC", 16), (m1, "s", "#E74C3C", 46), (m2, "^", "#3498DB", 46)]:
+    for el, mk, clr, sz in [("Si", "o", "#E0E0E0", 18), (m1, "s", "#2ECC71", 48), (m2, "^", "#00B0FF", 48)]:
         sub = at[(at["element"] == el) & (at["z_A"] >= at["z_A"].max() - 4.2)]
         if len(sub):
             ax.scatter(sub["x_A"], sub["y_A"], c=clr, marker=mk, s=sz, edgecolors="#111111", lw=0.5, label=el, zorder=6)
