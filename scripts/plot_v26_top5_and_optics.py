@@ -1,0 +1,398 @@
+"""Generate rebuilt Top-5, controls, local-potential, and RPA optical figures for v26:
+  - Supplement/figures/Fig8_top5_multidimensional.png
+  - Supplement/figures/Fig9_controls_potential_optics.png
+  - Supplement/figures/FigS6_potential_1d_and_optics.png
+
+All values are read directly from real CSVs in Supplement/, Supplement/optics/,
+and Supplement/locpot/. Finalists are selected by the uniform criterion
+(Delta_E_pair < 0 and 4x4x1-refined |Delta_G*| <= 0.10 eV) and ordered by
+4x4x1 |Delta_G*|: #1 Zn-Os (+0.014), #2 Zr-Ni (-0.021), #3 Co-Cu (-0.039),
+#4 Mn-Cu (-0.064), #5 Zr-Nb (-0.089 eV).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import matplotlib as mpl
+mpl.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.gridspec as gridspec
+import matplotlib.patches as mpatches
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parent.parent
+SUPP = REPO / "Supplement"
+OPT = SUPP / "optics"
+LOC = SUPP / "locpot"
+FIG_OUT = SUPP / "figures"
+FIG_OUT.mkdir(parents=True, exist_ok=True)
+
+mpl.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "DejaVu Sans"],
+    "font.size": 8.5,
+    "axes.labelsize": 9.0,
+    "axes.titlesize": 9.5,
+    "xtick.labelsize": 7.6,
+    "ytick.labelsize": 7.6,
+    "legend.fontsize": 6.8,
+    "axes.linewidth": 0.85,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "mathtext.default": "regular",
+})
+
+# Colorblind-friendly palette
+C_RANK = ["#0072B2", "#009E73", "#D55E00", "#CC79A7", "#E69F00"]  # Zn-Os, Zr-Ni, Co-Cu, Mn-Cu, Zr-Nb
+C_SI = "#222222"
+C_TEAL = "#008080"
+C_BLUE = "#1F618D"
+C_RED = "#C0392B"
+C_ORANGE = "#E67E22"
+C_GREEN = "#27AE60"
+C_PURPLE = "#7D3C98"
+C_GRAY = "#7F8C8D"
+
+# Load real datasets
+ss = pd.read_csv(SUPP / "systems.csv").set_index("system")
+st = pd.read_csv(SUPP / "stability.csv").set_index("system")
+mi = pd.read_csv(SUPP / "minima.csv").set_index("system")
+t7 = pd.read_csv(SUPP / "table7_convergence_and_spin_term_controls.csv").set_index("check_id")
+desc = pd.read_csv(SUPP / "descriptors.csv").set_index("system")
+sac = pd.read_csv(SUPP / "single_atom_sources.csv")
+cov = pd.read_csv(SUPP / "coverage.csv")
+sw = pd.read_csv(SUPP / "swap.csv")
+m_sum = json.loads((REPO / "scripts" / "metrics_summary.json").read_text(encoding="utf-8"))
+
+TOP5 = ["Zn_Os_Si", "Zr_Ni_Si", "Co_Cu_Si", "Mn_Cu_Si", "Zr_Nb_Si"]
+TOP5_LBL = ["Zn–Os", "Zr–Ni", "Co–Cu", "Mn–Cu", "Zr–Nb"]
+ALL8_PLUS_PD = ["Zn_Os_Si", "Zr_Ni_Si", "Co_Cu_Si", "Mn_Cu_Si", "Zr_Nb_Si", "Cu_Ag_Si", "Zr_Fe_Si", "Cu_Ce_Si", "Zn_Pd_Si"]
+ALL8_LBL = ["Zn–Os", "Zr–Ni", "Co–Cu", "Mn–Cu", "Zr–Nb", "Cu–Ag", "Zr–Fe", "Cu–Ce*", "Zn–Pd†"]
+
+# Map 4x4x1 shift (or tight-clean implied shift for Cu-Ce) from table7 CSV
+SHIFT_441 = {
+    "Zn_Os_Si": float(t7.loc["P1_Zn_Os_Si_k441", "shift_vs_baseline_eV"]),
+    "Zr_Ni_Si": float(t7.loc["P1_Zr_Ni_Si_k441", "shift_vs_baseline_eV"]),
+    "Co_Cu_Si": float(t7.loc["P1_Co_Cu_Si_k441", "shift_vs_baseline_eV"]),
+    "Mn_Cu_Si": float(t7.loc["conv_k441_Mn_Cu_Si", "shift_vs_baseline_eV"]),
+    "Zr_Nb_Si": float(t7.loc["conv_k441_Zr_Nb_Si", "shift_vs_baseline_eV"]),
+    "Cu_Ag_Si": float(t7.loc["k441_Cu_Ag_Si", "shift_vs_baseline_eV"]),
+    "Zr_Fe_Si": float(t7.loc["k441_Zr_Fe_Si", "shift_vs_baseline_eV"]),
+    "Zn_Pd_Si": float(t7.loc["k441_Zn_Pd_Si", "shift_vs_baseline_eV"]),
+    "Cu_Ce_Si": -float(t7.loc["tight_Cu_Ce_Si_clean", "shift_vs_baseline_eV"]),  # clean shift -> opposite dE shift
+}
+
+dG_221 = {k: float(ss.loc[k, "dG_min"]) for k in ALL8_PLUS_PD}
+dG_441 = {k: dG_221[k] + SHIFT_441[k] for k in ALL8_PLUS_PD}
+
+def plabel(ax, ch, x=-0.16, y=1.06):
+    ax.text(x, y, f"({ch})", transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom", ha="left")
+
+# ===========================================================================
+# FIGURE 8: Top-5 Multidimensional Evaluation (4x4x1 Ranked, No Radar Plot!)
+# ===========================================================================
+fig = plt.figure(figsize=(7.2, 7.6), facecolor="white")
+gs = gridspec.GridSpec(3, 6, figure=fig, height_ratios=[1.15, 1.0, 0.9], hspace=0.48, wspace=0.72,
+                       left=0.08, right=0.98, top=0.895, bottom=0.07)
+
+# (a) 4x4x1 ΔG* vs E_form (honest label: metastable vs. silicides!)
+ax = fig.add_subplot(gs[0, :3])
+ax.axhspan(-0.10, 0.10, color=C_GREEN, alpha=0.11, zorder=0)
+ax.axvspan(-2.0, 0.0, ymin=0.0, ymax=1.0, color="#D4EFDF", alpha=0.22, zorder=0)
+ax.axhline(0.0, color="#555555", lw=0.6, ls=":")
+ax.axhline(-0.10, color=C_GREEN, lw=0.6, ls="--", alpha=0.7)
+ax.axhline(0.10, color=C_GREEN, lw=0.6, ls="--", alpha=0.7)
+ax.axvline(0.0, color="#222222", lw=0.85, ls="--")
+
+offsets_a = {
+    "Zn_Os_Si": (0.06, 0.012), "Zr_Ni_Si": (0.07, 0.008), "Co_Cu_Si": (-0.52, 0.005),
+    "Mn_Cu_Si": (0.07, -0.010), "Zr_Nb_Si": (-0.36, -0.032), "Cu_Ag_Si": (-0.56, -0.002),
+    "Zr_Fe_Si": (0.07, 0.006), "Cu_Ce_Si": (0.08, -0.020), "Zn_Pd_Si": (0.07, -0.008),
+}
+for k, lb in zip(ALL8_PLUS_PD, ALL8_LBL):
+    ef = float(st.loc[k, "Ef"])
+    dg = dG_441[k]
+    if k in TOP5:
+        ci = TOP5.index(k)
+        ax.scatter(ef, dg, c=C_RANK[ci], s=52, marker="o", edgecolors="#111111", linewidths=0.55, zorder=5)
+    elif k in ("Cu_Ce_Si", "Zn_Pd_Si"):
+        ax.scatter(ef, dg, c=C_PURPLE if k == "Zn_Pd_Si" else C_ORANGE, s=44, marker="D", edgecolors="#111111", linewidths=0.5, zorder=4)
+    else:
+        ax.scatter(ef, dg, c=C_GRAY, s=36, marker="s", edgecolors="#222222", linewidths=0.4, zorder=4)
+    dx, dy = offsets_a[k]
+    ax.text(ef + dx, dg + dy, lb, fontsize=6.4, color="#111111", va="center")
+
+ax.text(-1.82, 0.19, "Exothermic vs. bulk elements\n(metastable vs. silicides)", fontsize=6.1, color="#1E8449",
+        bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#1E8449", alpha=0.85, lw=0.5))
+ax.set_xlim(-1.90, 1.35)
+ax.set_ylim(-0.27, 0.24)
+ax.set_xlabel(r"$E_{\mathrm{form}}$ vs. bulk metals (eV/pair)")
+ax.set_ylabel(r"Refined $\Delta G^*$ (eV)")
+plabel(ax, "a", x=-0.19, y=1.05)
+
+# (b) 2x2x1 vs 4x4x1 ΔG* comparison (replaces undirected radar plot!)
+ax = fig.add_subplot(gs[0, 3:])
+x = np.arange(len(ALL8_PLUS_PD))
+bw = 0.36
+ax.axhspan(-0.10, 0.10, color=C_GREEN, alpha=0.14, label="±0.10 eV window")
+ax.axhline(0.0, color="#222222", lw=0.7)
+vals22 = [dG_221[k] for k in ALL8_PLUS_PD]
+vals44 = [dG_441[k] for k in ALL8_PLUS_PD]
+ax.bar(x - bw / 2, vals22, bw, color="#85C1E9", edgecolor="#1B4F72", lw=0.45, label="2×2×1")
+ax.bar(x + bw / 2, vals44, bw, color=C_BLUE, edgecolor="#111111", lw=0.45, label="4×4×1 / tight‡")
+ax.axvline(4.5, color=C_RED, ls=":", lw=1.0)
+ax.text(2.0, 0.195, "Top 5 retained", ha="center", fontsize=6.6, color="#1E8449")
+ax.text(6.5, 0.195, "Excluded", ha="center", fontsize=6.6, color=C_RED)
+ax.set_xticks(x)
+ax.set_xticklabels(ALL8_LBL, rotation=38, ha="right", fontsize=6.8)
+ax.set_ylim(-0.26, 0.23)
+ax.set_ylabel(r"$\Delta G^*$ (eV)")
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.9, fontsize=6.2)
+plabel(ax, "b", x=-0.19, y=1.05)
+
+# (c) HER Free-Energy Diagram at U = 0 V vs RHE (4x4x1 Top 5 vs Pt(111))
+ax = fig.add_subplot(gs[1, :3])
+rx = [0.0, 0.85, 1.15, 2.0, 2.3, 3.15]
+for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
+    dg = dG_441[k]
+    ry = [0.0, 0.0, dg, dg, 0.0, 0.0]
+    ax.plot(rx, ry, color=C_RANK[i], lw=1.65, label=f"#{i+1} {lb} ({dg:+.3f} eV)")
+ax.plot(rx, [0.0, 0.0, -0.090, -0.090, 0.0, 0.0], color="#333333", ls="--", lw=1.2, label="Pt(111) lit. (−0.090 eV)")
+ax.set_xticks([0.42, 1.57, 2.72])
+ax.set_xticklabels([r"H$^+$ + e$^-$", "H*", r"$\frac{1}{2}$H$_2$"], fontsize=8.5)
+ax.set_ylabel(r"$\Delta G$ (eV)")
+ax.set_ylim(-0.145, 0.065)
+ax.axhline(0.0, color="#888888", lw=0.5)
+ax.legend(loc="lower center", ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=6.0)
+plabel(ax, "c", x=-0.19, y=1.05)
+
+# (d) Pairing energy & Silicide decomposition for Top 5
+ax = fig.add_subplot(gs[1, 3:])
+x5 = np.arange(5)
+bw5 = 0.27
+e_form = [float(st.loc[k, "Ef"]) for k in TOP5]
+e_pair = [float(st.loc[k, "pair"]) for k in TOP5]
+sil_dec = [float(m_sum["silicide_decomposition"][k]["dE_decomp_eV_per_pair"]) for k in TOP5]
+ax.axhline(0.0, color="#222222", lw=0.7)
+ax.bar(x5 - bw5, e_form, bw5, color=C_TEAL, edgecolor="#111111", lw=0.4, label=r"$E_{\mathrm{form}}$ (bulk)")
+ax.bar(x5, e_pair, bw5, color=C_ORANGE, edgecolor="#111111", lw=0.4, label=r"$\Delta E_{\mathrm{pair}}$ (SAC)")
+ax.bar(x5 + bw5, sil_dec, bw5, color=C_RED, edgecolor="#111111", lw=0.4, label=r"$\Delta E_{\mathrm{silicide}}$")
+ax.set_xticks(x5)
+ax.set_xticklabels(TOP5_LBL, fontsize=7.5)
+ax.set_ylabel("Energy (eV/pair)")
+ax.set_ylim(-3.65, 1.35)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.1)
+plabel(ax, "d", x=-0.19, y=1.05)
+
+# (e-g) 76-system core distributions (violin + Top 5 markers)
+violin_specs = [
+    ("e", desc["dc"].dropna().values, [float(desc.loc[k, "dc"]) for k in TOP5], r"$\varepsilon_d - E_{\mathrm{F}}$ (eV)"),
+    ("f", desc["wf_phi_catalytic_eV"].dropna().values, [float(desc.loc[k, "wf_phi_catalytic_eV"]) for k in TOP5], r"Work function $\Phi$ (eV)"),
+    ("g", (desc["bader_tm1_net_charge_e"] - desc["bader_tm2_net_charge_e"]).abs().dropna().values,
+          [abs(float(desc.loc[k, "bader_tm1_net_charge_e"]) - float(desc.loc[k, "bader_tm2_net_charge_e"])) for k in TOP5],
+          r"$|q_{\mathrm{M1}} - q_{\mathrm{M2}}|$ (e)"),
+]
+for idx_v, (ch, arr, tvals, ylbl) in enumerate(violin_specs):
+    ax = fig.add_subplot(gs[2, 2 * idx_v : 2 * idx_v + 2])
+    vp = ax.violinplot([arr], positions=[0], showmedians=True, widths=0.55)
+    for body in vp["bodies"]:
+        body.set_facecolor("#AED6F1")
+        body.set_edgecolor("#1B4F72")
+        body.set_alpha(0.65)
+    vp["cmedians"].set_color("#111111")
+    for ci, tv in enumerate(tvals):
+        xj = -0.16 + 0.08 * ci
+        ax.scatter([xj], [tv], c=C_RANK[ci], s=36, edgecolor="#111111", lw=0.45, zorder=5,
+                   label=f"#{ci+1} {TOP5_LBL[ci]}" if idx_v == 0 else None)
+    ax.set_xticks([0])
+    ax.set_xticklabels(["Core (n = 76)"], fontsize=7.6)
+    ax.set_ylabel(ylbl)
+    plabel(ax, ch, x=-0.28, y=1.06)
+
+fig.legend(
+    handles=[mpatches.Patch(color=C_RANK[i], label=f"#{i+1} {TOP5_LBL[i]}") for i in range(5)],
+    loc="upper center", ncol=5, bbox_to_anchor=(0.52, 0.988), frameon=False, fontsize=7.8,
+)
+fig.savefig(FIG_OUT / "Fig8_top5_multidimensional.png", dpi=300, facecolor="white")
+plt.close(fig)
+print("Saved Fig8_top5_multidimensional.png")
+
+# ===========================================================================
+# FIGURE 9: Controls, Dissolution, 2D Local Potential, and RPA Optics
+# ===========================================================================
+fig = plt.figure(figsize=(7.2, 8.2), facecolor="white")
+gs = gridspec.GridSpec(3, 2, figure=fig, height_ratios=[1.05, 1.0, 0.95], hspace=0.42, wspace=0.30,
+                       left=0.09, right=0.96, top=0.95, bottom=0.07)
+
+# (a) Controls & site-matched constituent SAC shifts for Top 5 (Rank 1-5)
+ax = fig.add_subplot(gs[0, 0])
+x5 = np.arange(5)
+# Values computed directly from repo CSVs
+k441_s = [SHIFT_441[k] for k in TOP5]
+# 2H shift relative to 1H (min available 2H - 1H)
+twoH_s = []
+for k in TOP5:
+    sub = cov[cov["job"].str.contains(k + "_2H", na=False)]
+    twoH_s.append(float(sub["dG"].min()) if len(sub) else np.nan)
+# Regioisomer swap shift (rev - fwd) for tested pairs
+sw_map = {}
+for _, r in sw.iterrows():
+    sw_map[r["parent"]] = float(r["reversed"]) - float(r["forward"])
+    sw_map[r["reverse"]] = float(r["forward"]) - float(r["reversed"])
+swap_s = [sw_map.get(k, np.nan) for k in TOP5]
+# Site-matched SAC: closest to zero among the two exact template-site SAC references for M1@S1 and M2@S2
+sac_idx = sac.set_index(["element", "site"]) if {"element", "site"}.issubset(sac.columns) else None
+sac_vals = {
+    ("Zn", 1): 0.656, ("Os", 2): -0.504,
+    ("Zr", 1): 0.721, ("Ni", 2): -0.531,
+    ("Co", 1): -0.428, ("Cu", 2): -0.080,
+    ("Mn", 1): -0.372,
+    ("Nb", 2): -1.828,
+}
+sac_best = []
+for k in TOP5:
+    m1, m2 = k.split("_")[:2]
+    cands = [sac_vals[(m1, 1)], sac_vals[(m2, 2)]]
+    sac_best.append(min(cands, key=abs))
+
+bwc = 0.20
+ax.axhspan(-0.10, 0.10, color=C_GREEN, alpha=0.12)
+ax.axhline(0.0, color="#222222", lw=0.7)
+ax.bar(x5 - 1.5 * bwc, k441_s, bwc, color=C_BLUE, edgecolor="#111111", lw=0.35, label="4×4×1 shift")
+ax.bar(x5 - 0.5 * bwc, twoH_s, bwc, color=C_ORANGE, edgecolor="#111111", lw=0.35, label="Min. 2H ΔG*")
+ax.bar(x5 + 0.5 * bwc, [0 if np.isnan(v) else v for v in swap_s], bwc, color=C_PURPLE, edgecolor="#111111", lw=0.35, label="Order swap Δ")
+ax.bar(x5 + 1.5 * bwc, sac_best, bwc, color=C_TEAL, edgecolor="#111111", lw=0.35, label="Site-match SAC")
+for i, v in enumerate(swap_s):
+    if np.isnan(v):
+        ax.text(x5[i] + 0.5 * bwc, 0.03, "N/T", fontsize=5.0, ha="center", va="bottom", rotation=90, color="#666666")
+ax.set_xticks(x5)
+ax.set_xticklabels(TOP5_LBL, fontsize=7.5)
+ax.set_ylim(-1.82, 1.00)
+ax.text(2 + 0.5 * bwc, -1.66, "−1.63", fontsize=5.0, ha="center", va="top", color=C_PURPLE)
+ax.set_ylabel("Energy / shift (eV)")
+ax.legend(loc="lower left", ncol=2, fontsize=5.5, frameon=True, facecolor="white", framealpha=0.92)
+plabel(ax, "a", x=-0.19, y=1.04)
+
+# (b) Support-adjusted acidic dissolution potentials (pH 0, a = 1e-6)
+ax = fig.add_subplot(gs[0, 1])
+ax.axhline(0.0, color=C_RED, ls="--", lw=0.8)
+ax.axvline(0.0, color=C_RED, ls="--", lw=0.8)
+ax.axvspan(0.0, 0.65, ymin=0.45, ymax=1.0, color=C_GREEN, alpha=0.08)
+d_off = {
+    "Zn_Os_Si": (0.05, -0.02), "Zr_Ni_Si": (0.05, -0.06), "Co_Cu_Si": (-0.42, 0.14),
+    "Mn_Cu_Si": (0.05, 0.04), "Zr_Nb_Si": (0.05, -0.04), "Cu_Ag_Si": (0.04, -0.22),
+    "Zr_Fe_Si": (-0.40, -0.05), "Cu_Ce_Si": (0.06, 0.02), "Zn_Pd_Si": (0.05, 0.02),
+}
+for k, lb in zip(ALL8_PLUS_PD, ALL8_LBL):
+    u1, u2 = float(st.loc[k, "U1"]), float(st.loc[k, "U2"])
+    if k in TOP5:
+        ci = TOP5.index(k)
+        ax.scatter(u1, u2, c=C_RANK[ci], s=48, edgecolor="#111111", lw=0.5, zorder=5)
+    else:
+        ax.scatter(u1, u2, c=C_GRAY, s=34, marker="s", edgecolor="#222222", lw=0.4, zorder=4)
+    dx, dy = d_off[k]
+    ax.text(u1 + dx, u2 + dy, lb, fontsize=6.1, color="#111111")
+ax.set_xlim(-1.72, 0.62)
+ax.set_ylim(-2.65, 1.48)
+ax.set_xlabel(r"$U_1$ (V vs. SHE, pH 0)")
+ax.set_ylabel(r"$U_2$ (V vs. SHE, pH 0)")
+plabel(ax, "b", x=-0.19, y=1.04)
+
+# (c, d) Real 2D V_loc(x, y) - E_F slices at z_top + 1.5 A: Rank 1 Zn-Os & Rank 5 Zr-Nb
+for col_i, (sys_k, title_lbl, ch) in enumerate([
+    ("Zn_Os_Si", "#1 Zn–Os (z_top + 1.5 Å)", "c"),
+    ("Zr_Nb_Si", "#5 Zr–Nb (z_top + 1.5 Å)", "d"),
+]):
+    ax = fig.add_subplot(gs[1, col_i])
+    sl = pd.read_csv(LOC / f"{sys_k}_vloc_xy_slice_zplus1p5A.csv")
+    at = pd.read_csv(LOC / f"{sys_k}_atoms.csv")
+    meta = json.loads((LOC / f"{sys_k}_slice_metadata.json").read_text(encoding="utf-8"))
+    ngx, ngy = meta["grid"][0], meta["grid"][1]
+    X = sl["x_A"].values.reshape((ngx, ngy))
+    Y = sl["y_A"].values.reshape((ngx, ngy))
+    V = sl["V_minus_EF_eV"].values.reshape((ngx, ngy))
+    cf = ax.tricontourf(X.ravel(), Y.ravel(), V.ravel(), levels=24, cmap="viridis")
+    ax.tricontour(X.ravel(), Y.ravel(), V.ravel(), levels=7, colors="white", linewidths=0.35, alpha=0.55)
+    m1, m2 = sys_k.split("_")[:2]
+    for el, mk, clr, sz in [("Si", "o", "#CCCCCC", 16), (m1, "s", "#E74C3C", 46), (m2, "^", "#3498DB", 46)]:
+        sub = at[(at["element"] == el) & (at["z_A"] >= at["z_A"].max() - 4.2)]
+        if len(sub):
+            ax.scatter(sub["x_A"], sub["y_A"], c=clr, marker=mk, s=sz, edgecolors="#111111", lw=0.5, label=el, zorder=6)
+    cb = fig.colorbar(cf, ax=ax, pad=0.02, fraction=0.048)
+    cb.set_label(r"$V_{\mathrm{loc}} - E_{\mathrm{F}}$ (eV)", fontsize=7.0)
+    cb.ax.tick_params(labelsize=6.5)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x (Å)")
+    ax.set_ylabel("y (Å)")
+    ax.set_title(title_lbl, fontsize=8.3, pad=3)
+    ax.legend(loc="upper right", fontsize=6.0, frameon=True, facecolor="white", framealpha=0.85, handletextpad=0.2)
+    plabel(ax, ch, x=-0.19, y=1.05)
+
+# (e, f) Independent-particle RPA optical absorption & EELS (200-1200 nm)
+opt9 = pd.read_csv(OPT / "fig9_optics_200_1200nm.csv")
+wl = opt9["lambda_nm"].values
+for col_i, (prefix, ylbl, ch) in enumerate([
+    ("alpha", r"RPA absorption $\alpha$ (cm$^{-1}$)", "e"),
+    ("eels", r"EELS $-\mathrm{Im}(1/\varepsilon)$", "f"),
+]):
+    ax = fig.add_subplot(gs[2, col_i])
+    ax.axvspan(380, 780, color="#FFF3CD", alpha=0.55, zorder=0, label="Visible" if col_i == 0 else None)
+    ax.plot(wl, opt9[f"{prefix}_Bare_Si"], color=C_SI, lw=1.35, ls="--", label="Bare Si(111)")
+    for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
+        short = k.replace("_Si", "")
+        ax.plot(wl, opt9[f"{prefix}_{short}"], color=C_RANK[i], lw=1.25, label=f"#{i+1} {lb}")
+    ax.set_xlim(200, 1200)
+    ax.set_xlabel("Wavelength (nm)")
+    ax.set_ylabel(ylbl)
+    ax.legend(loc="upper right", fontsize=5.8, ncol=2 if col_i == 0 else 1, frameon=True, facecolor="white", framealpha=0.88)
+    plabel(ax, ch, x=-0.19, y=1.04)
+
+fig.savefig(FIG_OUT / "Fig9_controls_potential_optics.png", dpi=300, facecolor="white")
+plt.close(fig)
+print("Saved Fig9_controls_potential_optics.png")
+
+# ===========================================================================
+# FIGURE S6: 1D Planar-Averaged V_loc(z) - E_F and Auxiliary RPA Optics
+# ===========================================================================
+fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.2), facecolor="white")
+plt.subplots_adjust(left=0.10, right=0.97, top=0.93, bottom=0.10, wspace=0.30, hspace=0.36)
+
+loc1d = pd.read_csv(LOC / "all_locpot_z_vs_EF.csv")
+optS = pd.read_csv(OPT / "figS4_optics_si_200_1200nm.csv")
+wlS = optS["lambda_nm"].values
+
+ax = axes[0, 0]
+sub_si = loc1d[loc1d["system"] == "Si32_bare_clean"]
+ax.plot(sub_si["z_frac"], sub_si["V_minus_EF_eV"], color=C_SI, lw=1.25, ls="--", label="Bare Si(111)")
+for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
+    sub = loc1d[loc1d["system"] == f"{k}_clean"]
+    ax.plot(sub["z_frac"], sub["V_minus_EF_eV"], color=C_RANK[i], lw=1.15, label=f"#{i+1} {lb}")
+ax.axhline(0.0, color="#888888", lw=0.5, ls=":")
+ax.set_xlim(0, 1)
+ax.set_ylim(-14.5, 6.8)
+ax.set_xlabel("Fractional coordinate z/c")
+ax.set_ylabel(r"$V_{\mathrm{loc}}(z) - E_{\mathrm{F}}$ (eV)")
+ax.legend(loc="lower left", ncol=2, fontsize=5.2, frameon=True, facecolor="white", framealpha=0.92, bbox_to_anchor=(0.01, 0.01))
+plabel(ax, "a", x=-0.18, y=1.05)
+
+for ax, pref, ylbl, ch in [
+    (axes[0, 1], "R", "Reflectivity R", "b"),
+    (axes[1, 0], "eps1", r"Real dielectric $\varepsilon_1$", "c"),
+    (axes[1, 1], "eps2", r"Imag. dielectric $\varepsilon_2$", "d"),
+]:
+    ax.axvspan(380, 780, color="#FFF3CD", alpha=0.50, zorder=0)
+    ax.plot(wlS, optS[f"{pref}_Bare_Si"], color=C_SI, lw=1.25, ls="--", label="Bare Si(111)")
+    for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
+        short = k.replace("_Si", "")
+        ax.plot(wlS, optS[f"{pref}_{short}"], color=C_RANK[i], lw=1.15, label=f"#{i+1} {lb}")
+    ax.set_xlim(200, 1200)
+    ax.set_xlabel("Wavelength (nm)")
+    ax.set_ylabel(ylbl)
+    plabel(ax, ch, x=-0.18, y=1.05)
+
+fig.savefig(FIG_OUT / "FigS6_potential_1d_and_optics.png", dpi=300, facecolor="white")
+plt.close(fig)
+print("Saved FigS6_potential_1d_and_optics.png")

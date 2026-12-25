@@ -1,0 +1,58 @@
+System = Fe_Cu_Si_relax
+ISPIN = 2       # Spin-polarized
+ENCUT = 400     # Plane-wave cutoff
+LREAL = Auto    # Real-space projection
+ISMEAR = 0      # Gaussian smearing
+SIGMA = 0.05    # Smearing width
+LORBIT = 11     # Projected DOS (lightweight output)
+NEDOS = 2000    # DOS grid resolution
+
+# --- patched by repair phase ---
+
+# --- Intel Core Ultra 9 285H performance tags (auto-added) ---
+NSIM = 4
+LPLANE = .TRUE.
+
+# --- patched by repair phase ---
+
+# --- patched by repair phase ---
+
+# --- patched by repair phase ---
+
+# --- patched by repair phase ---
+
+# --- patched by repair phase ---
+
+# --- patched by repair phase ---
+LDIPOL = .TRUE.
+IDIPOL = 3
+
+# --- patched by repair phase ---
+POTIM = 0.3
+AMIX = 0.2
+BMIX = 0.0001
+LWAVE = .FALSE.
+LCHARG = .TRUE.
+
+# --- patched by repair phase ---
+NELMIN = 6
+EDIFF = 1E-5
+EDIFFG = -0.05
+MAGMOM = 32*0.0 1*4.0 1*0.6 1*0.0
+
+# --- patched by repair phase ---
+TIME = 0.2
+NCORE = 2
+KPAR = 1
+LSCALAPACK = .FALSE.
+
+# --- patched by repair phase ---
+ALGO = All
+NELM = 200
+NELMDL = -12
+ISTART = 0
+ICHARG = 2
+ISYM = 0
+IBRION = 2
+NSW = 250
+ISIF = 2

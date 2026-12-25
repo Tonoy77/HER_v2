@@ -1,0 +1,19 @@
+{
+  "comment": "Zn_Os_Si clean descriptors",
+  "E_F_eV": 0.6693,
+  "grid": [
+    100,
+    100,
+    360
+  ],
+  "c_len_A": 26.7563,
+  "z_top_atom_A": 21.81534,
+  "z_target_A": 23.31534,
+  "iz": 314,
+  "z_slice_A": 23.33744,
+  "V_eV_min": 2.040878,
+  "V_eV_max": 4.396379,
+  "V_minus_EF_min": 1.371578,
+  "V_minus_EF_max": 3.727079,
+  "n_grid_xy": 10000
+}

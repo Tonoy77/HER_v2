@@ -1,0 +1,43 @@
+System = Ag_Co_Si_relax
+ISPIN = 2       # Spin-polarized
+ENCUT = 400     # Plane-wave cutoff
+LREAL = Auto    # Real-space projection
+ISMEAR = 0      # Gaussian smearing
+SIGMA = 0.05    # Smearing width
+LDIPOL = .TRUE. # Dipole corrections
+IDIPOL = 3      # Dipole along Z-axis
+LORBIT = 11     # Projected DOS (lightweight output)
+NEDOS = 2000    # DOS grid resolution
+LWAVE = .FALSE. # Don't write WAVECAR (saves ~5 GB disk per system)
+LCHARG = .FALSE. # Don't write CHGCAR during relax (prevents OOM)
+
+# --- patched by repair phase ---
+
+# --- Intel Core Ultra 9 285H performance tags (auto-added) ---
+NCORE = 3
+NSIM = 4
+LPLANE = .TRUE.
+KPAR = 1
+
+# --- patched by repair phase ---
+AMIX = 0.05
+BMIX = 0.0001
+AMIX_MAG = 0.1
+BMIX_MAG = 0.0001
+MAXMIX = 40
+POTIM = 0.2
+NSW = 250
+
+# --- patched by repair phase ---
+ALGO = Normal
+NELMDL = -12
+ICHARG = 2
+ISTART = 0
+NELM = 200
+NELMIN = 6
+EDIFF = 1E-5
+EDIFFG = -0.03
+IBRION = 2
+ISIF = 2
+ISYM = 0
+MAGMOM = 32*0.0 1*0.0 1*3.0 1*0.0

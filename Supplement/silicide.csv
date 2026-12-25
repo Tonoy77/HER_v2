@@ -1,0 +1,10 @@
+job,formula,dHf,ionic
+silicide_CoSi2,"{'Si': 2, 'Co': 1}",-0.4696463333333334,True
+silicide_FeSi,"{'Si': 4, 'Fe': 4}",-0.5137315250000007,True
+silicide_MnSi,"{'Si': 4, 'Mn': 4}",-0.541474,True
+silicide_NbSi2,"{'Si': 6, 'Nb': 3}",-0.5593048888888887,True
+silicide_NiSi2,"{'Si': 2, 'Ni': 1}",-0.34863740000000004,True
+silicide_OsSi,"{'Si': 4, 'Os': 4}",-0.35454975000000033,True
+silicide_ZrSi2,"{'Si': 4, 'Zr': 2}",-0.6574558333333336,True
+silicide_Cu3Si,"{'Si': 1, 'Cu': 3}",0.0001712500000001782,True
+silicide_FeSi2,"{'Si': 2, 'Fe': 1}",-0.38695743333333255,True

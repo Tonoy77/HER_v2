@@ -1,0 +1,5 @@
+Automatic k-mesh
+0               # 0 means automatic generation
+Gamma           # Gamma centered grid
+2 2 1           # 2x2x1 mesh (sparse for initial relaxation)
+0 0 0           # Shift

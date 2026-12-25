@@ -1,0 +1,19 @@
+{
+  "comment": "Zr_Nb_Si clean descriptors",
+  "E_F_eV": 0.7154,
+  "grid": [
+    100,
+    100,
+    360
+  ],
+  "c_len_A": 26.7563,
+  "z_top_atom_A": 19.65204,
+  "z_target_A": 21.15204,
+  "iz": 285,
+  "z_slice_A": 21.18207,
+  "V_eV_min": -0.961469,
+  "V_eV_max": 5.145299,
+  "V_minus_EF_min": -1.676869,
+  "V_minus_EF_max": 4.429899,
+  "n_grid_xy": 10000
+}

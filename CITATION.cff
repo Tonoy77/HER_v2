@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "Multisite First-Principles Screening and Universal-Potential-Accelerated Site Selection for Si(111)-Supported Dual-Atom Catalysts for Hydrogen Evolution"
+message: "If you use this dataset or code, please cite the accompanying manuscript and repository."
+type: dataset
+authors:
+  - family-names: Islam
+    given-names: Aminul
+  - family-names: Hossain
+    given-names: Mohammad Mobarak
+  - family-names: Hassan
+    given-names: Tamzid
+  - family-names: Islam
+    given-names: Piyal
+  - family-names: Hossain
+    given-names: Sajjadul
+  - family-names: Nipa
+    given-names: Farzana Yeasmin
+  - family-names: Rafi
+    given-names: Faiaz Allahma
+  - family-names: Raid
+    given-names: Galib Allahma
+  - family-names: Rahman
+    given-names: Mohammed Muzibur
+  - family-names: Islam
+    given-names: Tarikul
+repository-code: "https://github.com/Tonoy77/multisite_HER"
+license: MIT
+year: 2026
+keywords:
+  - dual-atom catalysts
+  - hydrogen evolution reaction
+  - Si(111)
+  - density functional theory
+  - universal interatomic potentials
+  - machine learning
+  - site selection

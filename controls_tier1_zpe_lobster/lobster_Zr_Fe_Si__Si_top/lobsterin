@@ -1,0 +1,4 @@
+COHPstartEnergy -15
+COHPendEnergy 10
+basisSet pbeVaspFit2015
+cohpGenerator from 0.5 to 3.6

@@ -1,0 +1,12 @@
+parent,reverse,forward,reversed,proxy
+Mn_Cu_Si,Cu_Mn_Si,-0.068154,-0.33592825000000004,True
+Zr_V_Si,V_Zr_Si,-0.171157,-2.0729982500000004,True
+Zn_Co_Si,Co_Zn_Si,-0.421494,-0.46858825000000004,True
+Fe_Pd_Si,Pd_Fe_Si,-0.489525,-0.57511825,True
+Cr_Co_Si,Co_Cr_Si,-0.583677,-0.188088,False
+Co_Cu_Si,Cu_Co_Si,-0.057336,-1.685019,False
+Zr_Nb_Si,Nb_Zr_Si,0.015838,-0.053525,False
+Zr_Ni_Si,Ni_Zr_Si,-0.032896,-0.043348,False
+Zn_Os_Si,Os_Zn_Si,-0.015946,-0.355513,False
+Cu_Ag_Si,Ag_Cu_Si,-0.086744,-0.191944,False
+Zr_Fe_Si,Fe_Zr_Si,0.099402,0.30767,False

@@ -1,0 +1,668 @@
+{
+  "half_E_H2": -3.379562,
+  "gas_H2_corr_eV": 0.0685,
+  "gas_H2_corr_std": 0.0025424,
+  "k441_checks": {
+    "Cu_Ag_Si": {
+      "source": "core_minima",
+      "site": "Si_top",
+      "clean_441": {
+        "E0": -166.3097628,
+        "mag": -3e-07,
+        "reached_accuracy": true,
+        "finished": true,
+        "fmax_free": 0.04
+      },
+      "H_441": {
+        "E0": -170.12598543,
+        "mag": -4.6e-06,
+        "reached_accuracy": true,
+        "finished": true,
+        "fmax_free": 0.04994
+      },
+      "dE_441_eV": -0.43666,
+      "E0_clean_221": -165.25287,
+      "E0_H_221": -168.97805,
+      "dE_221_eV": -0.34562,
+      "shift_441_minus_221_eV": -0.09104
+    },
+    "Zn_Pd_Si": {
+      "source": "validation_raw",
+      "site": "Si_top",
+      "clean_441": {
+        "E0": -166.90624745,
+        "mag": -1.5e-06,
+        "reached_accuracy": true,
+        "finished": true,
+        "fmax_free": 0.03605
+      },
+      "H_441": {
+        "E0": -170.77259409,
+        "mag": 0.0,
+        "reached_accuracy": true,
+        "finished": true,
+        "fmax_free": 0.04119
+      },
+      "dE_441_eV": -0.48678,
+      "E0_clean_221": -166.13061,
+      "E0_H_221": -169.75452,
+      "dE_221_eV": -0.24435,
+      "shift_441_minus_221_eV": -0.24244
+    },
+    "Zr_Fe_Si": {
+      "source": "core_minima",
+      "site": "Si_top",
+      "clean_441": {
+        "E0": -177.29356664,
+        "mag": 0.2143534,
+        "reached_accuracy": true,
+        "finished": true,
+        "fmax_free": 0.04369
+      },
+      "H_441": {
+        "E0": -180.76215149,
+        "mag": 0.0051314,
+        "reached_accuracy": true,
+        "finished": true,
+        "fmax_free": 0.04218
+      },
+      "dE_441_eV": -0.08902,
+      "E0_clean_221": -176.24788,
+      "E0_H_221": -179.76986,
+      "dE_221_eV": -0.14242,
+      "shift_441_minus_221_eV": 0.0534
+    }
+  },
+  "tight_clean_checks": {
+    "Mn_Cu_Si": {
+      "E0": -170.88521268,
+      "mag": 4.4508711,
+      "reached_accuracy": true,
+      "finished": true,
+      "fmax_free": 0.03689,
+      "E0_clean_221": -170.8947,
+      "shift_tight_minus_base_eV": 0.00949,
+      "mag_clean_221": 4.4513
+    },
+    "Cu_Ce_Si": {
+      "E0": -168.34564809,
+      "mag": 0.8209886,
+      "reached_accuracy": true,
+      "finished": true,
+      "fmax_free": 0.03619,
+      "E0_clean_221": -168.37913,
+      "shift_tight_minus_base_eV": 0.03348,
+      "mag_clean_221": 0.6316
+    }
+  },
+  "termH_bot_Zr_Nb_1H": {
+    "resume": {
+      "E0": -193.59065283,
+      "mag": 0.2022312,
+      "reached_accuracy": false,
+      "finished": true,
+      "fmax_free": 0.0856
+    },
+    "cont_last_block_step27_blowup": {
+      "E0": 3453.13794914,
+      "mag": 0.5,
+      "reached_accuracy": false,
+      "finished": false,
+      "fmax_free": 189.26053
+    },
+    "note": "Step 26 descended to E0=-193.67042 eV (max|F|_free=1.0595 eV/A on atom 34) before CGA:199 blew up at step 27 (189.26 eV/A). Checkpoint resume_termH_bot_Zr_Nb_Si_1H reached NSW=200 at E0=-193.59065 eV, max|F|_free=0.0856 eV/A."
+  },
+  "zpe_new_5": {
+    "Mg_Ni_Si": {
+      "job": "zpe_Mg_Ni_Si__TM2_top",
+      "real_modes": 3,
+      "imag_modes": 0,
+      "modes_meV": [
+        188.63,
+        146.69,
+        35.87
+      ],
+      "ZPE_eV": 0.1856,
+      "Evib_298K_eV": 0.0124,
+      "TSvib_298K_eV": 0.0198,
+      "dE_H_eV": -0.4145,
+      "dG_old_eV": -0.1745,
+      "dG_new_exact_eV": -0.1604,
+      "shift_new_minus_old_eV": 0.0141,
+      "dG_provenance_old": "missing_vib",
+      "in_pm_030": true,
+      "in_pm_010": false
+    },
+    "Pd_Cu_Si": {
+      "job": "zpe_Pd_Cu_Si__TM1_top",
+      "real_modes": 3,
+      "imag_modes": 0,
+      "modes_meV": [
+        178.69,
+        106.06,
+        63.22
+      ],
+      "ZPE_eV": 0.174,
+      "Evib_298K_eV": 0.0078,
+      "TSvib_298K_eV": 0.0105,
+      "dE_H_eV": -0.4393,
+      "dG_old_eV": -0.1993,
+      "dG_new_exact_eV": -0.1968,
+      "shift_new_minus_old_eV": 0.0025,
+      "dG_provenance_old": "missing_vib",
+      "in_pm_030": true,
+      "in_pm_010": false
+    },
+    "Zr_Cu_Si": {
+      "job": "zpe_Zr_Cu_Si__bridge",
+      "real_modes": 3,
+      "imag_modes": 0,
+      "modes_meV": [
+        145.93,
+        126.46,
+        51.01
+      ],
+      "ZPE_eV": 0.1617,
+      "Evib_298K_eV": 0.0095,
+      "TSvib_298K_eV": 0.0136,
+      "dE_H_eV": -0.502,
+      "dG_old_eV": -0.262,
+      "dG_new_exact_eV": -0.2718,
+      "shift_new_minus_old_eV": -0.0098,
+      "dG_provenance_old": "missing_vib",
+      "in_pm_030": true,
+      "in_pm_010": false
+    },
+    "Co_Ni_Si": {
+      "job": "zpe_Co_Ni_Si__TM1_top",
+      "real_modes": 3,
+      "imag_modes": 0,
+      "modes_meV": [
+        196.92,
+        96.5,
+        52.35
+      ],
+      "ZPE_eV": 0.1729,
+      "Evib_298K_eV": 0.0102,
+      "TSvib_298K_eV": 0.0145,
+      "dE_H_eV": -0.4499,
+      "dG_old_eV": -0.2099,
+      "dG_new_exact_eV": -0.2085,
+      "shift_new_minus_old_eV": 0.0014,
+      "dG_provenance_old": "missing_vib",
+      "in_pm_030": true,
+      "in_pm_010": false
+    },
+    "Co_Cr_Si": {
+      "job": "zpe_Co_Cr_Si__TM1_top",
+      "real_modes": 3,
+      "imag_modes": 0,
+      "modes_meV": [
+        192.66,
+        119.36,
+        49.36
+      ],
+      "ZPE_eV": 0.1807,
+      "Evib_298K_eV": 0.0097,
+      "TSvib_298K_eV": 0.0141,
+      "dE_H_eV": -0.4373,
+      "dG_old_eV": -0.1973,
+      "dG_new_exact_eV": -0.1881,
+      "shift_new_minus_old_eV": 0.0092,
+      "dG_provenance_old": "missing_vib",
+      "in_pm_030": true,
+      "in_pm_010": false
+    }
+  },
+  "pool_audit": {
+    "n_core_total": 76,
+    "n_in_pm_010": 8,
+    "systems_in_pm_010": [
+      "Cu_Ce_Si",
+      "Cu_Ag_Si",
+      "Mn_Cu_Si",
+      "Co_Cu_Si",
+      "Zr_Ni_Si",
+      "Zn_Os_Si",
+      "Zr_Nb_Si",
+      "Zr_Fe_Si"
+    ],
+    "n_offset_in_pm_010": 0,
+    "n_in_pm_030": 27,
+    "n_offset_in_pm_030": 0,
+    "offsets_still_in_030": [],
+    "n_exact_vib_total": 39
+  },
+  "lobster_new": {
+    "Cu_Ag_Si__Si_top": {
+      "charge_spilling_pct": 1.45,
+      "h_bonds": [
+        {
+          "pair": "Si32-H35",
+          "distance_A": 1.50544,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -2.29061,
+          "icohp_s2": -2.29061,
+          "minus_icohp_sum": 4.5812
+        },
+        {
+          "pair": "Cu33-H35",
+          "distance_A": 3.40852,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -0.0071,
+          "icohp_s2": -0.0071,
+          "minus_icohp_sum": 0.0142
+        },
+        {
+          "pair": "Ag34-H35",
+          "distance_A": 3.47123,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -0.0011,
+          "icohp_s2": -0.0011,
+          "minus_icohp_sum": 0.0022
+        },
+        {
+          "pair": "Si24-H35",
+          "distance_A": 3.30332,
+          "translation": [
+            0,
+            1,
+            0
+          ],
+          "icohp_s1": 0.0005,
+          "icohp_s2": 0.0005,
+          "minus_icohp_sum": -0.001
+        },
+        {
+          "pair": "Si8-H35",
+          "distance_A": 3.21348,
+          "translation": [
+            0,
+            1,
+            0
+          ],
+          "icohp_s1": 0.00693,
+          "icohp_s2": 0.00693,
+          "minus_icohp_sum": -0.0139
+        }
+      ]
+    },
+    "Zr_Fe_Si__Si_top": {
+      "charge_spilling_pct": 1.75,
+      "h_bonds": [
+        {
+          "pair": "Si32-H35",
+          "distance_A": 1.61998,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -1.78736,
+          "icohp_s2": -1.7876,
+          "minus_icohp_sum": 3.575
+        },
+        {
+          "pair": "Zr33-H35",
+          "distance_A": 2.11796,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -0.66593,
+          "icohp_s2": -0.6658,
+          "minus_icohp_sum": 1.3317
+        },
+        {
+          "pair": "Fe34-H35",
+          "distance_A": 3.17118,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -0.01912,
+          "icohp_s2": -0.01911,
+          "minus_icohp_sum": 0.0382
+        },
+        {
+          "pair": "Si24-H35",
+          "distance_A": 3.20069,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -0.01592,
+          "icohp_s2": -0.01593,
+          "minus_icohp_sum": 0.0319
+        },
+        {
+          "pair": "Si16-H35",
+          "distance_A": 3.49689,
+          "translation": [
+            1,
+            0,
+            0
+          ],
+          "icohp_s1": -0.01237,
+          "icohp_s2": -0.01237,
+          "minus_icohp_sum": 0.0247
+        },
+        {
+          "pair": "Si31-H35",
+          "distance_A": 3.21876,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": 0.01047,
+          "icohp_s2": 0.01047,
+          "minus_icohp_sum": -0.0209
+        }
+      ]
+    },
+    "Cu_Ce_Si__bridge": {
+      "charge_spilling_pct": 1.45,
+      "h_bonds": [
+        {
+          "pair": "Ce34-H35",
+          "distance_A": 2.30774,
+          "translation": [
+            1,
+            0,
+            0
+          ],
+          "icohp_s1": -0.82838,
+          "icohp_s2": -0.82845,
+          "minus_icohp_sum": 1.6568
+        },
+        {
+          "pair": "Cu33-H35",
+          "distance_A": 1.6747,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "icohp_s1": -0.64378,
+          "icohp_s2": -0.64383,
+          "minus_icohp_sum": 1.2876
+        },
+        {
+          "pair": "Si16-H35",
+          "distance_A": 3.05861,
+          "translation": [
+            1,
+            0,
+            0
+          ],
+          "icohp_s1": -0.04873,
+          "icohp_s2": -0.04872,
+          "minus_icohp_sum": 0.0975
+        }
+      ]
+    }
+  },
+  "silicide_dHf_per_atom": {
+    "silicide_CoSi2": -0.46965,
+    "silicide_FeSi": -0.51373,
+    "silicide_MnSi": -0.54147,
+    "silicide_NbSi2": -0.5593,
+    "silicide_NiSi2": -0.34864,
+    "silicide_OsSi": -0.35455,
+    "silicide_ZrSi2": -0.65746,
+    "silicide_Cu3Si": 0.00017,
+    "silicide_FeSi2": -0.38696
+  },
+  "silicide_decomposition": {
+    "Zr_Nb_Si": {
+      "products": "ZrSi2 + NbSi2",
+      "E_form_pair_eV": -0.4784,
+      "E_products_eV": -3.6503,
+      "dE_decomp_eV_per_pair": -3.1719
+    },
+    "Zr_Ni_Si": {
+      "products": "ZrSi2 + NiSi2",
+      "E_form_pair_eV": -1.699,
+      "E_products_eV": -3.0183,
+      "dE_decomp_eV_per_pair": -1.3192
+    },
+    "Co_Cu_Si": {
+      "products": "CoSi2 + (1/3)Cu3Si",
+      "E_form_pair_eV": -0.1051,
+      "E_products_eV": -1.4087,
+      "dE_decomp_eV_per_pair": -1.3037
+    },
+    "Zr_Fe_Si": {
+      "products": "ZrSi2 + FeSi",
+      "E_form_pair_eV": -0.842,
+      "E_products_eV": -2.9998,
+      "dE_decomp_eV_per_pair": -2.1579
+    },
+    "Mn_Cu_Si": {
+      "products": "MnSi + (1/3)Cu3Si",
+      "E_form_pair_eV": 0.3067,
+      "E_products_eV": -1.0827,
+      "dE_decomp_eV_per_pair": -1.3894
+    },
+    "Zn_Os_Si": {
+      "products": "OsSi + Zn(bulk)",
+      "E_form_pair_eV": 0.9891,
+      "E_products_eV": -0.7091,
+      "dE_decomp_eV_per_pair": -1.6982
+    },
+    "Zr_Fe_Si_FeSi2": {
+      "products": "ZrSi2 + FeSi2",
+      "E_form_pair_eV": -0.842,
+      "E_products_eV": -3.1332,
+      "dE_decomp_eV_per_pair": -2.2913
+    }
+  },
+  "stratified_dband": {
+    "all_76": {
+      "n": 76,
+      "pearson_r": -0.144,
+      "pearson_p": 0.2145,
+      "spearman_rho": -0.1739,
+      "spearman_p": 0.1331
+    },
+    "metal_or_bridge": {
+      "n": 32,
+      "pearson_r": -0.3031,
+      "pearson_p": 0.0918,
+      "spearman_rho": -0.3343,
+      "spearman_p": 0.0615
+    },
+    "Si_bound": {
+      "n": 44,
+      "pearson_r": -0.1079,
+      "pearson_p": 0.4857,
+      "spearman_rho": -0.1097,
+      "spearman_p": 0.4786
+    }
+  },
+  "repro_audits": {
+    "n_ediff_1e4_clean": 22,
+    "ediff_1e4_clean_systems": [
+      "Cu_Ce_Si",
+      "Fe_Cd_Si",
+      "Fe_Pd_Si",
+      "Mg_Co_Si",
+      "Mg_Ni_Si",
+      "Mn_Cu_Si",
+      "Mn_W_Si",
+      "Mo_Fe_Si",
+      "Na_Cu_Si",
+      "Na_Fe_Si",
+      "Na_Ni_Si",
+      "Ni_Cr_Si",
+      "Ni_Cu_Si",
+      "Ni_Sb_Si",
+      "Ni_Se_Si",
+      "Ni_Te_Si",
+      "Pd_Cu_Si",
+      "Pd_Ni_Si",
+      "W_Ni_Si",
+      "Zn_Se_Si",
+      "Zr_Co_Si",
+      "Zr_V_Si"
+    ],
+    "n_na_systems": 4,
+    "na_systems": [
+      "Na_Co_Si",
+      "Na_Cu_Si",
+      "Na_Fe_Si",
+      "Na_Ni_Si"
+    ],
+    "low_phi_lt_3eV": [
+      {
+        "system": "Cu_Ce_Si",
+        "phi_eV": 1.644
+      },
+      {
+        "system": "Fe_Ce_Si",
+        "phi_eV": 2.175
+      },
+      {
+        "system": "Sc_Cr_Si",
+        "phi_eV": 2.48
+      },
+      {
+        "system": "Zr_Cu_Si",
+        "phi_eV": 2.57
+      },
+      {
+        "system": "Zr_Co_Si",
+        "phi_eV": 2.973
+      }
+    ],
+    "failed_vib_jobs": [],
+    "core_final_motifs": {
+      "Si_top": 44,
+      "bridge": 20,
+      "TM2_top": 6,
+      "TM1_top": 6
+    }
+  },
+  "paw_titels": [
+    "PAW_PBE Ag 02Apr2005",
+    "PAW_PBE Ba_sv 06Sep2000",
+    "PAW_PBE Bi 08Apr2002",
+    "PAW_PBE Cd 06Sep2000",
+    "PAW_PBE Ce 23Dec2003",
+    "PAW_PBE Co 02Aug2007",
+    "PAW_PBE Cr 06Sep2000",
+    "PAW_PBE Cr_pv 02Aug2007",
+    "PAW_PBE Cu 22Jun2005",
+    "PAW_PBE Fe 06Sep2000",
+    "PAW_PBE La 06Sep2000",
+    "PAW_PBE Mg 13Apr2007",
+    "PAW_PBE Mn 06Sep2000",
+    "PAW_PBE Mn_pv 02Aug2007",
+    "PAW_PBE Mo 08Apr2002",
+    "PAW_PBE Mo_pv 04Feb2005",
+    "PAW_PBE Na 08Apr2002",
+    "PAW_PBE Nb_pv 08Apr2002",
+    "PAW_PBE Ni 02Aug2007",
+    "PAW_PBE Os 17Jan2003",
+    "PAW_PBE Pd 04Jan2005",
+    "PAW_PBE Pt 04Feb2005",
+    "PAW_PBE Re 17Jan2003",
+    "PAW_PBE Rh_pv 25Jan2005",
+    "PAW_PBE Ru_pv 28Jan2005",
+    "PAW_PBE Sb 06Sep2000",
+    "PAW_PBE Sc_sv 07Sep2000",
+    "PAW_PBE Se 06Sep2000",
+    "PAW_PBE Si 05Jan2001",
+    "PAW_PBE Ta 17Jan2003",
+    "PAW_PBE Ta_pv 07Sep2000",
+    "PAW_PBE Te 08Apr2002",
+    "PAW_PBE Ti 08Apr2002",
+    "PAW_PBE V 08Apr2002",
+    "PAW_PBE W 08Apr2002",
+    "PAW_PBE Zn 06Sep2000",
+    "PAW_PBE Zr_sv 04Jan2005"
+  ],
+  "Cu_Bi_detachment": {
+    "clean": {
+      "Cu_z": 15.28,
+      "Bi_z": 20.711,
+      "abs_dz_A": 5.431
+    },
+    "H": {
+      "Cu_z": 15.267,
+      "Bi_z": 20.957,
+      "abs_dz_A": 5.691
+    }
+  },
+  "val1_outlier": {
+    "job": "Zn_Ni_Si__TM1_top",
+    "system": "Zn_Ni_Si",
+    "composition_unordered": "Ni-Zn",
+    "batch": "Batch1",
+    "intended_start": "TM1_top",
+    "dE_H_eV": 0.46118175000001527,
+    "dE_omat": -1.3103909492492676,
+    "dE_chgnet": -1.8519458770751953,
+    "dE_m3gnet": -1.467433214187622,
+    "dE_mean3": -1.543256680170695,
+    "dE_std3": 0.2274970087105925,
+    "dE_omat_minus_chgnet": 0.5415549278259277,
+    "dE_omat_minus_m3gnet": 0.1570422649383545,
+    "dE_chgnet_minus_m3gnet": -0.38451266288757324,
+    "omat_rel_min": 1.6085205078125,
+    "omat_sys_mean": -1.7427449226379395,
+    "omat_sys_std": 0.6795085490688323,
+    "chg_rel_min": 0.7675075531005859,
+    "m3g_rel_min": 1.686798095703125,
+    "mean3_rel_min": 1.354275385538737,
+    "mace_H_M1": 1.53254426572775,
+    "mace_H_M2": 3.835450226430594,
+    "mace_H_Si": 3.913183650088121,
+    "mace_H_M_min": 1.53254426572775,
+    "mace_MM_clean": 2.3788585435339122,
+    "mace_MM_H": 2.6186163631058323,
+    "mace_dMM": 0.2397578195719201,
+    "mace_is_SiH": 0.0,
+    "abs_mag_clean_muB": 0.0,
+    "is_magnetic_clean": 0.0,
+    "sum_Z": 58.0,
+    "absdiff_Z": 2.0,
+    "sum_X": 3.5599999999999996,
+    "absdiff_X": 0.26,
+    "sum_ie": 17.034075,
+    "absdiff_ie": 1.7543189999999997,
+    "sum_rad": 2.7,
+    "absdiff_rad": 0.0,
+    "sum_d_elec": 18.0,
+    "absdiff_d_elec": 2.0,
+    "sum_group": 22.0,
+    "absdiff_group": 2.0,
+    "start_Si_top": 0.0,
+    "start_TM1_top": 1.0,
+    "start_TM2_top": 0.0,
+    "start_bridge": 0.0,
+    "h_x": NaN,
+    "h_y": NaN,
+    "h_z": NaN,
+    "Delta_ExtraTrees": -0.972405531669922,
+    "Delta_GPR_Matern": -0.9985560873759491,
+    "Delta_SVR_RBF": -0.9929279941864813,
+    "Pairwise_Rank_ET": -1.3505745119943589
+  }
+}

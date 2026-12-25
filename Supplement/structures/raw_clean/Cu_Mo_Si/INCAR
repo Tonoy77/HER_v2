@@ -1,0 +1,31 @@
+System = Cu_Mo_Si_relax
+ISPIN = 2       # Spin-polarized
+MAGMOM = 32*0 1*3 1*3  # Initial magnetic moments
+ENCUT = 400     # Plane-wave cutoff
+LREAL = Auto    # Real-space projection
+ISMEAR = 0      # Gaussian smearing
+SIGMA = 0.05    # Smearing width
+LDIPOL = .TRUE. # Dipole corrections
+IDIPOL = 3      # Dipole along Z-axis
+LORBIT = 11     # Projected DOS (lightweight output)
+NEDOS = 2000    # DOS grid resolution
+
+# --- patched by repair phase ---
+EDIFF = 1E-5
+EDIFFG = -0.03
+IBRION = 1
+POTIM = 0.3
+ISIF = 2
+NSW = 250
+NELM = 100
+NELMIN = 4
+AMIX = 0.2
+BMIX = 0.0001
+LWAVE = .FALSE.
+LCHARG = .TRUE.
+NCORE = 2
+
+# --- Intel Core Ultra 9 285H performance tags (auto-added) ---
+NSIM = 4
+LPLANE = .TRUE.
+KPAR = 1

@@ -1,0 +1,22 @@
+category,check_id,setting,reference_job,E0_clean_eV,E0_1H_eV,dE_H_eV,shift_vs_baseline_eV,mag_1H_muB,status
+numerical_convergence,conv_e500_Mn_Cu_Si,ENCUT=500 eV,Mn_Cu_Si__TM1_top,-170.89514,-174.59672,-0.322018,-0.00513,4.815,CONVERGED
+numerical_convergence,conv_e500_Zr_Nb_Si,ENCUT=500 eV,Zr_Nb_Si__TM2_top,-177.72716,-181.30241,-0.195688,0.00014,0.0,CONVERGED
+numerical_convergence,conv_k441_Mn_Cu_Si,k=4x4x1,Mn_Cu_Si__TM1_top,-171.94679,-175.63946,-0.313108,0.00378,4.756,CONVERGED
+numerical_convergence,conv_k441_Zr_Nb_Si,k=4x4x1,Zr_Nb_Si__TM2_top,-178.59769,-182.27755,-0.300298,-0.10447,0.0,CONVERGED
+numerical_convergence,conv_sc3x3_Zr_Nb_Si,3x3 supercell (74 atoms),Zr_Nb_Si__TM2_top,-377.39215,-380.76275,0.008962,0.20479,0.155,CONVERGED
+numerical_convergence,conv_f001_Zr_Nb_Si,EDIFFG=-0.01 eV/A,Zr_Nb_Si__TM2_top,-177.71524,-181.29528,-0.200478,-0.00465,0.0,CONVERGED
+spin_control,spin_AFM_Co_Cu_Si_1H,AFM initial MAGMOM vs FM,Co_Cu_Si__Si_top,-169.51841,-173.21498,-0.317008,-5e-05,0.454,CONVERGED
+spin_control,spin_ISPIN1_Zr_Nb_Si_1H,ISPIN=1 non-spin-polarized vs ISPIN=2,Zr_Nb_Si__TM2_top,-177.7167,-181.29213,-0.195868,-4e-05,0.0,CONVERGED
+surface_termination,termH_Zr_Nb_Si_1H,H-passivated top Si dangling bonds (ZPE=0.5180 eV),Zr_Nb_Si__TM2_top,-184.60356,-188.2826,-0.299478,-0.10365,0.514,CONVERGED
+numerical_convergence,P1_Zr_Nb_Si_k661,k=6x6x1,Zr_Nb_Si__TM2_top,-178.58631,-182.2666,-0.300728,-0.1049,0.0005,CONVERGED
+numerical_convergence,P1_Zr_Ni_Si_k441,k=4x4x1,Zr_Ni_Si__bridge,-175.40197,-179.03394,-0.252408,0.01184,0.0655,CONVERGED
+numerical_convergence,P1_Co_Cu_Si_k441,k=4x4x1,Co_Cu_Si__Si_top,-170.50519,-174.18312,-0.298368,0.01859,0.0,CONVERGED
+numerical_convergence,P1_Zn_Os_Si_k441,k=4x4x1,Zn_Os_Si__TM1_top,-170.99784,-174.59317,-0.215768,0.02952,0.0,CONVERGED
+numerical_convergence,P1_Zr_Ni_Si_sc3x3,3x3 supercell (74-atom),Zr_Ni_Si__bridge,-374.37358,-378.21514,-0.461998,-0.19775,0.0519,CONVERGED
+spin_ground_state_control,P2_Co_Cu_Si_2H_altM_spin,"MAGMOM=32*0 1*2.0 1*0.6 2*0, EDIFFG=-0.01",Co_Cu_Si_2H_altM,-173.21493,-176.79961,-0.205118,-0.01815,0.0,CONVERGED
+numerical_convergence,k441_Cu_Ag_Si,k=4x4x1,Cu_Ag_Si__Si_top,-166.30976,-170.12599,-0.43666,-0.09104,-0.0,CONVERGED
+numerical_convergence,k441_Zr_Fe_Si,k=4x4x1,Zr_Fe_Si__Si_top,-177.29357,-180.76215,-0.08902,0.0534,0.0051,CONVERGED
+numerical_convergence,k441_Zn_Pd_Si,k=4x4x1,Zn_Pd_Si__Si_top,-166.90625,-170.77259,-0.48678,-0.24244,0.0,CONVERGED
+numerical_convergence,tight_Mn_Cu_Si_clean,EDIFF=1e-5 clean,Mn_Cu_Si_clean,-170.88521,,,0.00949,4.4509,CONVERGED
+numerical_convergence,tight_Cu_Ce_Si_clean,EDIFF=1e-5 clean,Cu_Ce_Si_clean,-168.34565,,,0.03348,0.821,CONVERGED
+surface_termination,termH_bot_Zr_Nb_Si_1H,"bottom-H 2x2x1, EDIFFG=-0.03",Zr_Nb_Si__TM2_top,-189.88496,-193.59065,-0.3261,-0.1303,0.2022,UNCONVERGED_NSW200

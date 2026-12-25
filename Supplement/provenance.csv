@@ -1,0 +1,305 @@
+job,class,origin,basis,intended_start,input_motif,ledger_motif,final_motif,source,gap_A,matched
+Ag_Co_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,bridge,Si_top,Si_top,protected,2.589223171278008,False
+Ag_Co_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,bridge,protected,0.0,True
+Ag_Co_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,bridge,protected,0.0,True
+Ag_Co_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,free,0.0,True
+Ag_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,TM2_top,protected,0.0,True
+Ag_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Ag_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Ag_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.5017438118363238,False
+Cd_Os_Si__Si_top,matched,passed,development job site,Si_top,TM2_top,TM2_top,TM2_top,protected,0.0,True
+Cd_Os_Si__TM1_top,matched,passed,development job site,TM1_top,TM1_top,TM2_top,TM2_top,protected,0.0,True
+Cd_Os_Si__TM2_top,documented,archive,development job site,TM2_top,TM2_top,TM2_top,TM2_top,protected,0.09451241908631638,False
+Cd_Os_Si__bridge,additional,additional_done,development job site,bridge,bridge,TM2_top,TM2_top,protected,0.24852797899697537,False
+Co_Ba_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Co_Ba_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Co_Ba_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,protected,0.0,True
+Co_Ba_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.8210378337202756,False
+Co_Cr_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,2.8472539126328416,False
+Co_Cr_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.0,True
+Co_Cr_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+Co_Cr_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Co_Cu_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Co_Cu_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Co_Cu_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,Si_top,protected,0.0,True
+Co_Cu_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.6237180714409875,False
+Co_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Co_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Co_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Co_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.73516138132576,False
+Co_Mo_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,TM1_top,bridge,Si_top,protected,0.0,True
+Co_Mo_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,Si_top,protected,0.0,True
+Co_Mo_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,protected,0.0,True
+Co_Mo_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.385017279884218,False
+Co_Ni_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Co_Ni_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Co_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,Si_top,protected,0.0,True
+Co_Ni_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.8296644138997478,False
+Co_Ta_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Co_Ta_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.0,True
+Co_Ta_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,protected,0.0,True
+Co_Ta_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.398355708883157,False
+Co_Zn_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Co_Zn_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Co_Zn_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,bridge,bridge,Si_top,protected,0.0,True
+Co_Zn_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.5891214674067284,False
+Cr_Co_Si__Si_top,documented,archive,phase0 starting_site,Si_top,Si_top,Si_top,Si_top,protected,4.054472958221845,False
+Cr_Co_Si__TM1_top,matched,passed,phase0 starting_site,TM1_top,Si_top,Si_top,TM1_top,protected,0.0,True
+Cr_Co_Si__TM2_top,additional,additional_done,phase0 starting_site,TM2_top,TM2_top,Si_top,Si_top,protected,0.2840135737902512,False
+Cr_Co_Si__bridge,matched,passed,phase0 starting_site,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Cr_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,protected,0.0,True
+Cr_Fe_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,1.106199221335559,False
+Cr_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM1_top,TM2_top,protected,0.0,True
+Cr_Fe_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,TM1_top,TM2_top,protected,0.0,True
+Cu_Ag_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Cu_Ag_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Cu_Ag_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Cu_Ag_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,TM2_top,bridge,bridge,protected,0.36847650552238975,False
+Cu_Bi_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,free,0.0,True
+Cu_Bi_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,Si_top,TM2_top,TM1_top,protected,0.0,True
+Cu_Bi_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.9626304937755303,False
+Cu_Bi_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,TM2_top,Si_top,protected,0.0,True
+Cu_Ce_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,free,0.0,True
+Cu_Ce_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,TM1_top,free,0.0,True
+Cu_Ce_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.9933317526703025,False
+Cu_Ce_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM2_top,bridge,free,0.0,True
+Cu_Mn_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,4.050608101915309,False
+Cu_Mn_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.0,True
+Cu_Mn_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+Cu_Mn_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Cu_Mo_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Cu_Mo_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,free,0.0,True
+Cu_Mo_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Cu_Mo_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.823066228394153,False
+Cu_Sb_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Cu_Sb_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,Si_top,protected,0.0,True
+Cu_Sb_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,unassigned,TM2_top,TM2_top,protected,2.1920991102022525,False
+Cu_Sb_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,TM2_top,Si_top,protected,0.0,True
+Cu_Zn_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Cu_Zn_Si__TM1_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,Si_top,protected,2.250315110816833,False
+Cu_Zn_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,protected,0.0,True
+Cu_Zn_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.8549489865387401,False
+Fe_Bi_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,protected,0.0,True
+Fe_Bi_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,2.441511860763173,False
+Fe_Bi_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM1_top,TM2_top,protected,0.0,True
+Fe_Bi_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM1_top,bridge,protected,0.0,True
+Fe_Cd_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Fe_Cd_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Fe_Cd_Si__TM2_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,bridge,bridge,Si_top,protected,2.207210525804838,False
+Fe_Cd_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.0294541342310222,False
+Fe_Ce_Si__Si_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,Si_top,bridge,bridge,bridge,protected,1.4398601544308545,False
+Fe_Ce_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.0,True
+Fe_Ce_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Fe_Ce_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.8936239715755663,False
+Fe_Cu_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,1.1983272994593253,False
+Fe_Cu_Si__TM1_top,matched,repaired,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,protected,0.0,True
+Fe_Cu_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+Fe_Cu_Si__bridge,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.9525228634999867,False
+Fe_La_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Fe_La_Si__TM1_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.7778588264119641,False
+Fe_La_Si__TM2_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,bridge,bridge,bridge,protected,0.5223451468195303,False
+Fe_La_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.45487722891113824,False
+Fe_Mg_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,2.264832093342843,False
+Fe_Mg_Si__TM1_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,Si_top,Si_top,TM1_top,protected,1.0860427832483082,False
+Fe_Mg_Si__TM2_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,TM2_top,protected,0.2228141303962881,False
+Fe_Mg_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Fe_Mn_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,TM2_top,Si_top,Si_top,protected,2.5994352212849097,False
+Fe_Mn_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,bridge,protected,0.0,True
+Fe_Mn_Si__TM2_top,matched,repaired,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,TM2_top,protected,0.0,True
+Fe_Mn_Si__bridge,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.08784280975456986,False
+Fe_Ni_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,2.7705271199842323,False
+Fe_Ni_Si__TM1_top,changed_segment,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,protected,0.06960357856650237,False
+Fe_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,9.340242368824895e-14,True
+Fe_Ni_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Fe_Pd_Si__Si_top,additional,additional_done,phase0 starting_site,Si_top,Si_top,bridge,Si_top,protected,0.33684829819510137,False
+Fe_Pd_Si__TM1_top,additional,additional_done,phase0 starting_site,TM1_top,TM1_top,bridge,TM1_top,protected,0.6688067813098519,False
+Fe_Pd_Si__TM2_top,additional,additional_done,phase0 starting_site,TM2_top,TM2_top,bridge,bridge,protected,0.08807583264319833,False
+Fe_Pd_Si__bridge,documented,archive,phase0 starting_site,bridge,bridge,bridge,bridge,protected,0.994380461576369,False
+Fe_Ru_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Fe_Ru_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,TM1_top,protected,0.0,True
+Fe_Ru_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.0245346812117904,False
+Fe_Ru_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,TM2_top,Si_top,protected,0.0,True
+Fe_Ti_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,TM1_top,bridge,bridge,protected,0.0,True
+Fe_Ti_Si__TM1_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.873647895646072,False
+Fe_Ti_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,free,0.0,True
+Fe_Ti_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.253247816258993,False
+Fe_W_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Fe_W_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,Si_top,protected,0.0,True
+Fe_W_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Fe_W_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.160131946191018,False
+Mg_Co_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Mg_Co_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.0,True
+Mg_Co_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Mg_Co_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.40753954219095717,False
+Mg_Cu_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,3.6149547612296757,False
+Mg_Cu_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,free,0.0,True
+Mg_Cu_Si__TM2_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,2.2603955021098394,False
+Mg_Cu_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Mg_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Mg_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Mg_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,protected,0.0,True
+Mg_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.6383484478482048,False
+Mg_Ni_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,2.9779100180858493,False
+Mg_Ni_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,free,0.0,True
+Mg_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+Mg_Ni_Si__bridge,matched,repaired,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Mn_Co_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,protected,0.0,True
+Mn_Co_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,0.9883247162260639,False
+Mn_Co_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM1_top,TM2_top,protected,0.0,True
+Mn_Co_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,TM1_top,TM1_top,TM1_top,protected,0.0,True
+Mn_Cu_Si__Si_top,documented,archive,phase0 starting_site,Si_top,Si_top,Si_top,Si_top,protected,4.009607902901571,False
+Mn_Cu_Si__TM1_top,additional,additional_done,phase0 starting_site,TM1_top,TM1_top,Si_top,Si_top,protected,0.24741771165744772,False
+Mn_Cu_Si__TM2_top,matched,passed,phase0 starting_site,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+Mn_Cu_Si__bridge,matched,passed,phase0 starting_site,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Mn_Pd_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Mn_Pd_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Mn_Pd_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,Si_top,protected,0.0,True
+Mn_Pd_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.4845151936554617,False
+Mn_W_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Mn_W_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,Si_top,protected,0.0,True
+Mn_W_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.12444040445745,False
+Mn_W_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM2_top,bridge,protected,0.0,True
+Mo_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,TM2_top,free,0.0,True
+Mo_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.0,True
+Mo_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Mo_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.3631374794003162,False
+Na_Co_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,2.82395280264064,False
+Na_Co_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.0,True
+Na_Co_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,TM2_top,protected,0.0,True
+Na_Co_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,Si_top,protected,0.0,True
+Na_Cu_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,TM1_top,Si_top,Si_top,protected,4.1580884494492,False
+Na_Cu_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,bridge,free,0.0,True
+Na_Cu_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,bridge,protected,0.0,True
+Na_Cu_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,free,0.0,True
+Na_Fe_Si__Si_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,Si_top,TM2_top,bridge,Si_top,protected,0.350792229139311,False
+Na_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM2_top,protected,0.0,True
+Na_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Na_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.5147256990954663,False
+Na_Ni_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,3.0300747663675573,False
+Na_Ni_Si__TM1_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,4.024685465779183,False
+Na_Ni_Si__TM2_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,2.3443375055968168,False
+Na_Ni_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,Si_top,protected,0.0,True
+Nb_Pd_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,protected,0.0,True
+Nb_Pd_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,0.1043437566674691,False
+Nb_Pd_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM1_top,bridge,free,0.0,True
+Nb_Pd_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM1_top,bridge,free,0.0,True
+Ni_Cr_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Ni_Cr_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,bridge,bridge,bridge,protected,0.0,True
+Ni_Cr_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,bridge,bridge,bridge,protected,0.0,True
+Ni_Cr_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.3647594001786789,False
+Ni_Cu_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,1.7815755878330286,False
+Ni_Cu_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.0,True
+Ni_Cu_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+Ni_Cu_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,Si_top,Si_top,protected,0.0,True
+Ni_Mn_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,bridge,bridge,bridge,protected,0.0,True
+Ni_Mn_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,Si_top,free,0.0,True
+Ni_Mn_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Ni_Mn_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.742364529164075,False
+Ni_Sb_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Ni_Sb_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Ni_Sb_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.2523946616693016,False
+Ni_Sb_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,TM2_top,TM2_top,TM2_top,protected,0.0,True
+Ni_Se_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Ni_Se_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM2_top,TM2_top,TM2_top,protected,0.0,True
+Ni_Se_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,0.3819287548221438,False
+Ni_Se_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM2_top,bridge,protected,0.0,True
+Ni_Ta_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Ni_Ta_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Ni_Ta_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Ni_Ta_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.1711493637012061,False
+Ni_Te_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Ni_Te_Si__TM1_top,matched,repaired,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,Si_top,protected,0.0,True
+Ni_Te_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.4789344023301525,False
+Ni_Te_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,TM2_top,TM2_top,TM2_top,protected,0.0,True
+Pd_Cu_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,unassigned,Si_top,Si_top,protected,4.23200315736572,False
+Pd_Cu_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.0,True
+Pd_Cu_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,TM2_top,protected,0.0,True
+Pd_Cu_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,protected,0.0,True
+Pd_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Pd_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,Si_top,protected,0.0,True
+Pd_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,Si_top,protected,0.0,True
+Pd_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,1.1516312688104309,False
+Pd_Ni_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,TM2_top,bridge,bridge,protected,0.0,True
+Pd_Ni_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,protected,0.0,True
+Pd_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Pd_Ni_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.719665036910539,False
+Rh_Sc_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Rh_Sc_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Rh_Sc_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,bridge,bridge,bridge,protected,0.0,True
+Rh_Sc_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,0.5642306478908121,False
+Ru_V_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,TM1_top,protected,0.0,True
+Ru_V_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,1.42279861524844,False
+Ru_V_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM1_top,TM1_top,TM1_top,protected,0.0,True
+Ru_V_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,TM1_top,TM1_top,TM1_top,protected,0.0,True
+Sc_Cr_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,bridge,Si_top,protected,0.0,True
+Sc_Cr_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,free,0.0,True
+Sc_Cr_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,TM2_top,free,0.0,True
+Sc_Cr_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.8465114935161147,False
+Ti_Cr_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,2.252478432919405,False
+Ti_Cr_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,protected,0.0,True
+Ti_Cr_Si__TM2_top,changed_segment,restart_three_20261215,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,TM2_top,protected,1.3317093650078184,False
+Ti_Cr_Si__bridge,changed_segment,restart_three_20261215,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,protected,0.861330002318069,False
+Ti_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,bridge,bridge,bridge,protected,0.0,True
+Ti_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Ti_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,bridge,bridge,bridge,protected,0.0,True
+Ti_Fe_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,TM1_top,bridge,bridge,protected,0.3882824690196099,False
+Ti_Ni_Si__Si_top,matched,passed,development job site,Si_top,Si_top,bridge,Si_top,free,0.0,True
+Ti_Ni_Si__TM1_top,additional,additional_done,development job site,TM1_top,TM1_top,bridge,bridge,protected,1.000321690348253,False
+Ti_Ni_Si__TM2_top,matched,passed,development job site,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Ti_Ni_Si__bridge,documented,archive,development job site,bridge,bridge,bridge,bridge,protected,0.2767641163227963,False
+V_Co_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,bridge,bridge,bridge,protected,0.0,True
+V_Co_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,TM1_top,free,0.0,True
+V_Co_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+V_Co_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,bridge,bridge,bridge,protected,3.7005174064726187,False
+V_Ni_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,3.870989389424055,False
+V_Ni_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.0,True
+V_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+V_Ni_Si__bridge,changed_segment,restart_three_20261215,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,TM1_top,protected,1.258729957092806,False
+V_Zr_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+V_Zr_Si__TM1_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,TM1_top,Si_top,TM2_top,Si_top,protected,1.4457333752898651,False
+V_Zr_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.4123956069498782,False
+V_Zr_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM2_top,bridge,protected,0.0,True
+W_Ni_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,1.3962555173537883,False
+W_Ni_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,protected,0.0,True
+W_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,Si_top,protected,0.0,True
+W_Ni_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,free,0.0,True
+Zn_Co_Si__Si_top,additional,additional_done,phase0 starting_site,Si_top,Si_top,TM2_top,Si_top,protected,0.6799213457090026,False
+Zn_Co_Si__TM1_top,additional,additional_done,phase0 starting_site,TM1_top,TM1_top,TM2_top,bridge,protected,0.7248024914657365,False
+Zn_Co_Si__TM2_top,additional,additional_done,phase0 starting_site,TM2_top,TM2_top,TM2_top,bridge,protected,0.25776000589249665,False
+Zn_Co_Si__bridge,documented,archive,phase0 starting_site,bridge,bridge,TM2_top,TM2_top,protected,0.24771970099220228,False
+Zn_Fe_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,protected,0.0,True
+Zn_Fe_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,1.0726972963777108,False
+Zn_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM1_top,Si_top,protected,0.0,True
+Zn_Fe_Si__bridge,matched,repaired,archived final motif used as proxy - check initial POSCAR,bridge,Si_top,TM1_top,Si_top,protected,0.0,True
+Zn_Os_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,free,0.0,True
+Zn_Os_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,0.22720772225761554,False
+Zn_Os_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM1_top,TM1_top,TM1_top,protected,0.0,True
+Zn_Os_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,TM1_top,TM1_top,TM1_top,protected,0.0,True
+Zn_Se_Si__Si_top,matched,repaired,archived final motif used as proxy - check initial POSCAR,Si_top,TM2_top,TM2_top,TM2_top,protected,0.0,True
+Zn_Se_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,TM1_top,protected,0.0,True
+Zn_Se_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.6227269662661623,False
+Zn_Se_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,TM2_top,TM2_top,TM2_top,protected,0.0,True
+Zr_Co_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,bridge,bridge,bridge,protected,0.0,True
+Zr_Co_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,bridge,bridge,protected,0.0,True
+Zr_Co_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,bridge,bridge,protected,0.0,True
+Zr_Co_Si__bridge,proxy,archive,archived final motif used as proxy - check initial POSCAR,bridge,TM1_top,bridge,bridge,protected,3.6446275996423,False
+Zr_Cu_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM1_top,Si_top,free,0.0,True
+Zr_Cu_Si__TM1_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM1_top,TM1_top,protected,1.682828495767996,False
+Zr_Cu_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM1_top,TM2_top,free,0.0,True
+Zr_Cu_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM1_top,bridge,free,0.0,True
+Zr_Fe_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,1.549824313255469,False
+Zr_Fe_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,TM1_top,protected,0.0,True
+Zr_Fe_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,bridge,protected,0.0,True
+Zr_Fe_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,free,0.0,True
+Zr_Nb_Si__Si_top,matched,passed,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,TM2_top,Si_top,protected,0.0,True
+Zr_Nb_Si__TM1_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,TM2_top,TM1_top,free,0.0,True
+Zr_Nb_Si__TM2_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.0410637051860174,False
+Zr_Nb_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,TM2_top,bridge,free,0.0,True
+Zr_Ni_Si__Si_top,proxy,archive,archived final motif used as proxy - check initial POSCAR,Si_top,Si_top,Si_top,Si_top,protected,1.7056474104528716,False
+Zr_Ni_Si__TM1_top,changed_segment,repaired,archived final motif used as proxy - check initial POSCAR,TM1_top,TM1_top,Si_top,Si_top,protected,0.7102377617698441,False
+Zr_Ni_Si__TM2_top,matched,passed,archived final motif used as proxy - check initial POSCAR,TM2_top,TM2_top,Si_top,TM2_top,protected,0.0,True
+Zr_Ni_Si__bridge,matched,passed,archived final motif used as proxy - check initial POSCAR,bridge,bridge,Si_top,bridge,free,0.0,True
+Zr_V_Si__Si_top,additional,additional_done,phase0 starting_site,Si_top,Si_top,TM2_top,Si_top,protected,1.8321519077261355,False
+Zr_V_Si__TM1_top,additional,additional_done,phase0 starting_site,TM1_top,TM1_top,TM2_top,TM1_top,protected,0.3671824486302182,False
+Zr_V_Si__TM2_top,documented,archive,phase0 starting_site,TM2_top,TM2_top,TM2_top,TM2_top,protected,1.286823878072166,False
+Zr_V_Si__bridge,additional,additional_done,phase0 starting_site,bridge,TM2_top,TM2_top,bridge,protected,0.6175879734673559,False

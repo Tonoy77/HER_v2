@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+POTCAR
+WAVECAR
+CHGCAR
+CHG
+AECCAR*
+.DS_Store
+Thumbs.db
+Supplement/recomputed/
