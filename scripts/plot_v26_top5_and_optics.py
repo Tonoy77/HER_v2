@@ -257,16 +257,22 @@ violin_specs = [
 ]
 for idx_v, (ch, arr, tvals, ylbl) in enumerate(violin_specs):
     ax = fig.add_subplot(gs[2, 2 * idx_v : 2 * idx_v + 2])
-    vp = ax.violinplot([arr], positions=[0], showmedians=True, widths=0.55)
+    vp = ax.violinplot([arr], positions=[0], showmedians=True, widths=0.38)
     for body in vp["bodies"]:
         body.set_facecolor("#AED6F1")
         body.set_edgecolor("#1B4F72")
         body.set_alpha(0.65)
+        body.set_linewidth(0.85)
+    for part in ("cbars", "cmins", "cmaxes"):
+        vp[part].set_linewidth(1.0)
+        vp[part].set_color("#1B4F72")
+    vp["cmedians"].set_linewidth(1.4)
     vp["cmedians"].set_color("#111111")
     for ci, tv in enumerate(tvals):
-        xj = -0.16 + 0.08 * ci
-        ax.scatter([xj], [tv], c=C_RANK[ci], s=36, edgecolor="#111111", lw=0.45, zorder=5,
+        xj = -0.10 + 0.05 * ci
+        ax.scatter([xj], [tv], c=C_RANK[ci], s=32, edgecolor="#111111", lw=0.45, zorder=5,
                    label=f"#{ci+1} {TOP5_LBL[ci]}")
+    ax.set_xlim(-0.46, 0.72)
     ax.set_xticks([0])
     ax.set_xticklabels(["Core (n = 76)"], fontsize=7.6)
     ax.set_ylabel(ylbl)
