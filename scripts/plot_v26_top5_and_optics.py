@@ -172,13 +172,19 @@ ax.text(-2.46, 0.086, "Selection box:\n" + r"$\Delta E_{\mathrm{pair}} < 0,\;|\D
         bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#1E8449", alpha=0.86, lw=0.5), zorder=3)
 
 leg_a = [
-    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[0], markeredgecolor="#111111", markersize=5.5, label="Top 5 selected"),
-    Line2D([0], [0], marker="s", color="none", markerfacecolor=C_GRAY, markeredgecolor="#222222", markersize=5.0, label=r"Exits $\pm 0.10$ ($4{\times}4{\times}1$)"),
-    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_ORANGE, markeredgecolor="#111111", markersize=5.0, label=r"Excluded ($\Delta E_{\mathrm{pair}} > 0$)"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[0], markeredgecolor="#111111", markersize=5.2, label=f"#1 {TOP5_LBL[0]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[1], markeredgecolor="#111111", markersize=5.2, label=f"#2 {TOP5_LBL[1]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[2], markeredgecolor="#111111", markersize=5.2, label=f"#3 {TOP5_LBL[2]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[3], markeredgecolor="#111111", markersize=5.2, label=f"#4 {TOP5_LBL[3]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[4], markeredgecolor="#111111", markersize=5.2, label=f"#5 {TOP5_LBL[4]}"),
+    Line2D([0], [0], marker="s", color="none", markerfacecolor=C_GRAY, markeredgecolor="#222222", markersize=4.8, label=r"Exits $\pm 0.10$ ($4{\times}4{\times}1$)"),
+    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_ORANGE, markeredgecolor="#111111", markersize=4.6, label=r"Cu–Ce* ($\Delta E_{\mathrm{pair}} > 0$)"),
+    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_PURPLE, markeredgecolor="#111111", markersize=4.6, label=r"Zn–Pd† ($\Delta E_{\mathrm{pair}} > 0$)"),
 ]
-ax.legend(handles=leg_a, loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=5.7, handletextpad=0.35)
-ax.set_xlim(-2.55, 2.05)
-ax.set_ylim(-0.27, 0.23)
+ax.legend(handles=leg_a, loc="upper right", ncol=2, frameon=True, facecolor="white", framealpha=0.94,
+          fontsize=5.0, columnspacing=0.6, handletextpad=0.28, borderpad=0.3, labelspacing=0.25)
+ax.set_xlim(-2.55, 2.25)
+ax.set_ylim(-0.27, 0.25)
 ax.set_xlabel(r"$\Delta E_{\mathrm{pair}}$ vs. isolated SACs (eV/pair)")
 ax.set_ylabel(r"Refined $\Delta G^*$ (eV)")
 plabel(ax, "a", x=-0.19, y=1.05)
@@ -260,13 +266,13 @@ for idx_v, (ch, arr, tvals, ylbl) in enumerate(violin_specs):
     for ci, tv in enumerate(tvals):
         xj = -0.16 + 0.08 * ci
         ax.scatter([xj], [tv], c=C_RANK[ci], s=36, edgecolor="#111111", lw=0.45, zorder=5,
-                   label=f"#{ci+1} {TOP5_LBL[ci]}" if idx_v == 0 else None)
+                   label=f"#{ci+1} {TOP5_LBL[ci]}")
     ax.set_xticks([0])
     ax.set_xticklabels(["Core (n = 76)"], fontsize=7.6)
     ax.set_ylabel(ylbl)
-    if idx_v == 0:
-        ax.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=5.6,
-                  handletextpad=0.25, borderpad=0.28, labelspacing=0.22)
+    leg_loc = "upper right" if idx_v == 2 else "lower right"
+    ax.legend(loc=leg_loc, frameon=True, facecolor="white", framealpha=0.92, fontsize=5.2,
+              handletextpad=0.25, borderpad=0.26, labelspacing=0.20)
     plabel(ax, ch, x=-0.28, y=1.06)
 
 fig.savefig(FIG_OUT / "Fig8_top5_multidimensional.png", dpi=300, facecolor="white")
