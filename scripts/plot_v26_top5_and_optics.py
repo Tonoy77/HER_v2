@@ -33,13 +33,13 @@ FIG_OUT.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "DejaVu Sans"],
-    "font.size": 8.5,
-    "axes.labelsize": 9.0,
-    "axes.titlesize": 9.5,
-    "xtick.labelsize": 7.6,
-    "ytick.labelsize": 7.6,
-    "legend.fontsize": 6.8,
-    "axes.linewidth": 0.85,
+    "font.size": 10.5,
+    "axes.labelsize": 11.0,
+    "axes.titlesize": 11.0,
+    "xtick.labelsize": 9.5,
+    "ytick.labelsize": 9.5,
+    "legend.fontsize": 8.0,
+    "axes.linewidth": 0.9,
     "xtick.direction": "in",
     "ytick.direction": "in",
     "axes.spines.top": False,
@@ -91,7 +91,7 @@ dG_221 = {k: float(ss.loc[k, "dG_min"]) for k in ALL8_PLUS_PD}
 dG_441 = {k: dG_221[k] + SHIFT_441[k] for k in ALL8_PLUS_PD}
 
 def plabel(ax, ch, x=-0.16, y=1.06):
-    ax.text(x, y, f"({ch})", transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom", ha="left")
+    ax.text(x, y, f"({ch})", transform=ax.transAxes, fontsize=13.5, fontweight="bold", va="bottom", ha="left")
 
 VIS_CMAP = LinearSegmentedColormap.from_list(
     "vis_rainbow",
@@ -119,7 +119,7 @@ def add_rainbow_vis(ax, alpha=0.22, show_text=False, text_y_frac=0.96, text_x=58
             "Visible\n(380–780 nm)",
             ha="center",
             va="top",
-            fontsize=5.4,
+            fontsize=7.0,
             color="#222222",
             alpha=0.92,
             bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.68),
@@ -129,9 +129,9 @@ def add_rainbow_vis(ax, alpha=0.22, show_text=False, text_y_frac=0.96, text_x=58
 # ===========================================================================
 # FIGURE 8: Top-5 Multidimensional Evaluation (4x4x1 Ranked, No Radar Plot!)
 # ===========================================================================
-fig = plt.figure(figsize=(7.2, 7.6), facecolor="white")
-gs = gridspec.GridSpec(3, 6, figure=fig, height_ratios=[1.15, 1.0, 0.9], hspace=0.48, wspace=0.72,
-                       left=0.08, right=0.98, top=0.95, bottom=0.07)
+fig = plt.figure(figsize=(7.4, 7.9), facecolor="white")
+gs = gridspec.GridSpec(3, 6, figure=fig, height_ratios=[1.15, 1.0, 0.9], hspace=0.50, wspace=0.82,
+                       left=0.10, right=0.98, top=0.95, bottom=0.07)
 
 # (a) Uniform Top-5 Selection Map: Refined ΔG* vs. ΔE_pair
 ax = fig.add_subplot(gs[0, :3])
@@ -144,7 +144,7 @@ ax.axhline(0.0, color="#555555", lw=0.6, ls=":", zorder=2)
 ax.axvline(0.0, color="#222222", lw=0.85, ls="--", zorder=2)
 
 offsets_a = {
-    "Zn_Os_Si": (0.08, 0.018, "left"),
+    "Zn_Os_Si": (0.10, 0.005, "left"),
     "Zr_Ni_Si": (-0.02, 0.028, "left"),
     "Co_Cu_Si": (0.08, -0.002, "left"),
     "Mn_Cu_Si": (0.08, -0.008, "left"),
@@ -165,26 +165,26 @@ for k, lb in zip(ALL8_PLUS_PD, ALL8_LBL):
     else:
         ax.scatter(ep, dg, c=C_GRAY, s=38, marker="s", edgecolors="#222222", linewidths=0.45, zorder=4)
     dx, dy, ha = offsets_a[k]
-    ax.text(ep + dx, dg + dy, lb, fontsize=6.3, color="#111111", va="center", ha=ha, zorder=6)
+    ax.text(ep + dx, dg + dy, lb, fontsize=7.6, color="#111111", va="center", ha=ha, zorder=6)
 
-ax.text(-2.46, 0.086, "Selection box:\n" + r"$\Delta E_{\mathrm{pair}} < 0,\;|\Delta G^*| \leq 0.10\ \mathrm{eV}$",
-        fontsize=5.6, color="#1E8449", va="top", ha="left",
-        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#1E8449", alpha=0.86, lw=0.5), zorder=3)
+ax.text(-2.52, 0.093, "Selection box:\n" + r"$\Delta E_{\mathrm{pair}} < 0,\;|\Delta G^*| \leq 0.10\ \mathrm{eV}$",
+        fontsize=6.1, color="#1E8449", va="top", ha="left",
+        bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="#1E8449", alpha=0.88, lw=0.5), zorder=3)
 
 leg_a = [
-    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[0], markeredgecolor="#111111", markersize=5.2, label=f"#1 {TOP5_LBL[0]}"),
-    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[1], markeredgecolor="#111111", markersize=5.2, label=f"#2 {TOP5_LBL[1]}"),
-    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[2], markeredgecolor="#111111", markersize=5.2, label=f"#3 {TOP5_LBL[2]}"),
-    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[3], markeredgecolor="#111111", markersize=5.2, label=f"#4 {TOP5_LBL[3]}"),
-    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[4], markeredgecolor="#111111", markersize=5.2, label=f"#5 {TOP5_LBL[4]}"),
-    Line2D([0], [0], marker="s", color="none", markerfacecolor=C_GRAY, markeredgecolor="#222222", markersize=4.8, label=r"Exits $\pm 0.10$ ($4{\times}4{\times}1$)"),
-    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_ORANGE, markeredgecolor="#111111", markersize=4.6, label=r"Cu–Ce* ($\Delta E_{\mathrm{pair}} > 0$)"),
-    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_PURPLE, markeredgecolor="#111111", markersize=4.6, label=r"Zn–Pd† ($\Delta E_{\mathrm{pair}} > 0$)"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[0], markeredgecolor="#111111", markersize=5.8, label=f"#1 {TOP5_LBL[0]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[1], markeredgecolor="#111111", markersize=5.8, label=f"#2 {TOP5_LBL[1]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[2], markeredgecolor="#111111", markersize=5.8, label=f"#3 {TOP5_LBL[2]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[3], markeredgecolor="#111111", markersize=5.8, label=f"#4 {TOP5_LBL[3]}"),
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[4], markeredgecolor="#111111", markersize=5.8, label=f"#5 {TOP5_LBL[4]}"),
+    Line2D([0], [0], marker="s", color="none", markerfacecolor=C_GRAY, markeredgecolor="#222222", markersize=5.4, label=r"Exits $\pm 0.10$ ($4{\times}4{\times}1$)"),
+    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_ORANGE, markeredgecolor="#111111", markersize=5.2, label=r"Cu–Ce* ($\Delta E_{\mathrm{pair}} > 0$)"),
+    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_PURPLE, markeredgecolor="#111111", markersize=5.2, label=r"Zn–Pd† ($\Delta E_{\mathrm{pair}} > 0$)"),
 ]
 ax.legend(handles=leg_a, loc="upper right", ncol=2, frameon=True, facecolor="white", framealpha=0.94,
-          fontsize=5.0, columnspacing=0.6, handletextpad=0.28, borderpad=0.3, labelspacing=0.25)
-ax.set_xlim(-2.55, 2.25)
-ax.set_ylim(-0.27, 0.25)
+          fontsize=5.8, columnspacing=0.5, handletextpad=0.25, borderpad=0.28, labelspacing=0.24)
+ax.set_xlim(-2.60, 2.40)
+ax.set_ylim(-0.27, 0.275)
 ax.set_xlabel(r"$\Delta E_{\mathrm{pair}}$ vs. isolated SACs (eV/pair)")
 ax.set_ylabel(r"Refined $\Delta G^*$ (eV)")
 plabel(ax, "a", x=-0.19, y=1.05)
@@ -200,13 +200,13 @@ vals44 = [dG_441[k] for k in ALL8_PLUS_PD]
 ax.bar(x - bw / 2, vals22, bw, color="#85C1E9", edgecolor="#1B4F72", lw=0.45, label="2×2×1")
 ax.bar(x + bw / 2, vals44, bw, color=C_BLUE, edgecolor="#111111", lw=0.45, label="4×4×1 / tight‡")
 ax.axvline(4.5, color=C_RED, ls=":", lw=1.0)
-ax.text(2.0, 0.195, "Top 5 retained", ha="center", fontsize=6.6, color="#1E8449")
-ax.text(6.5, 0.195, "Excluded", ha="center", fontsize=6.6, color=C_RED)
+ax.text(2.0, 0.195, "Top 5 retained", ha="center", fontsize=8.2, color="#1E8449")
+ax.text(6.5, 0.195, "Excluded", ha="center", fontsize=8.2, color=C_RED)
 ax.set_xticks(x)
-ax.set_xticklabels(ALL8_LBL, rotation=38, ha="right", fontsize=6.8)
-ax.set_ylim(-0.26, 0.23)
+ax.set_xticklabels(ALL8_LBL, rotation=38, ha="right", fontsize=8.2)
+ax.set_ylim(-0.26, 0.24)
 ax.set_ylabel(r"$\Delta G^*$ (eV)")
-ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.9, fontsize=6.2)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.2)
 plabel(ax, "b", x=-0.19, y=1.05)
 
 # (c) HER Free-Energy Diagram at U = 0 V vs RHE (4x4x1 Top 5 vs Pt(111))
@@ -224,13 +224,13 @@ ax.set_xticks([])
 ax.set_xlabel("Reaction coordinate")
 ax.set_xlim(-0.08, 3.23)
 ax.set_ylabel(r"$\Delta G$ (eV)")
-ax.set_ylim(-0.185, 0.062)
-ax.text(0.425, 0.010, r"$\mathrm{H}^+ + \mathrm{e}^-$", ha="center", va="bottom", fontsize=8.3, color="#111111")
-ax.text(1.575, 0.023, r"$\mathrm{H}^*$", ha="center", va="bottom", fontsize=8.3, color="#111111")
-ax.text(2.725, 0.010, r"$\frac{1}{2}\mathrm{H}_2$", ha="center", va="bottom", fontsize=8.3, color="#111111")
+ax.set_ylim(-0.205, 0.072)
+ax.text(0.425, 0.011, r"$\mathrm{H}^+ + \mathrm{e}^-$", ha="center", va="bottom", fontsize=9.8, color="#111111")
+ax.text(1.575, 0.024, r"$\mathrm{H}^*$", ha="center", va="bottom", fontsize=9.8, color="#111111")
+ax.text(2.725, 0.011, r"$\frac{1}{2}\mathrm{H}_2$", ha="center", va="bottom", fontsize=9.8, color="#111111")
 ax.axhline(0.0, color="#888888", lw=0.5, zorder=1)
-ax.legend(loc="lower center", ncol=2, frameon=True, facecolor="white", framealpha=0.94, fontsize=5.8,
-          columnspacing=1.0, handlelength=1.8, borderpad=0.35)
+ax.legend(loc="lower center", ncol=2, frameon=True, facecolor="white", framealpha=0.94, fontsize=6.8,
+          columnspacing=0.85, handlelength=1.6, borderpad=0.32)
 plabel(ax, "c", x=-0.19, y=1.05)
 
 # (d) Pairing energy & Silicide decomposition for Top 5
@@ -245,10 +245,10 @@ ax.bar(x5 - bw5, e_form, bw5, color=C_TEAL, edgecolor="#111111", lw=0.4, label=r
 ax.bar(x5, e_pair, bw5, color=C_ORANGE, edgecolor="#111111", lw=0.4, label=r"$\Delta E_{\mathrm{pair}}$ (SAC)")
 ax.bar(x5 + bw5, sil_dec, bw5, color=C_RED, edgecolor="#111111", lw=0.4, label=r"$\Delta E_{\mathrm{silicide}}$")
 ax.set_xticks(x5)
-ax.set_xticklabels(TOP5_LBL, fontsize=7.5)
+ax.set_xticklabels(TOP5_LBL, fontsize=8.6)
 ax.set_ylabel("Energy (eV/pair)")
-ax.set_ylim(-3.65, 1.35)
-ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.1)
+ax.set_ylim(-3.65, 1.40)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.2)
 plabel(ax, "d", x=-0.19, y=1.05)
 
 # (e-g) 76-system core distributions (violin + Top 5 markers)
@@ -276,14 +276,14 @@ for idx_v, (ch, arr, tvals, ylbl) in enumerate(violin_specs):
         xj = -0.10 + 0.05 * ci
         ax.scatter([xj], [tv], c=C_RANK[ci], s=32, edgecolor="#111111", lw=0.45, zorder=5,
                    label=f"#{ci+1} {TOP5_LBL[ci]}")
-    ax.set_xlim(-0.46, 0.72)
+    ax.set_xlim(-0.44, 0.88)
     ax.set_xticks([0])
-    ax.set_xticklabels(["Core (n = 76)"], fontsize=7.6)
+    ax.set_xticklabels(["Core (n = 76)"], fontsize=8.8)
     ax.set_ylabel(ylbl)
     leg_loc = "upper right" if idx_v == 2 else "lower right"
-    ax.legend(loc=leg_loc, frameon=True, facecolor="white", framealpha=0.92, fontsize=5.2,
-              handletextpad=0.25, borderpad=0.26, labelspacing=0.20)
-    plabel(ax, ch, x=-0.28, y=1.06)
+    ax.legend(loc=leg_loc, frameon=True, facecolor="white", framealpha=0.92, fontsize=6.3,
+              handletextpad=0.25, borderpad=0.25, labelspacing=0.19)
+    plabel(ax, ch, x=-0.30, y=1.06)
 
 fig.savefig(FIG_OUT / "Fig8_top5_multidimensional.png", dpi=300, facecolor="white")
 plt.close(fig)
@@ -292,9 +292,9 @@ print("Saved Fig8_top5_multidimensional.png")
 # ===========================================================================
 # FIGURE 9: Controls, Dissolution, 2D Local Potential, and RPA Optics
 # ===========================================================================
-fig = plt.figure(figsize=(7.2, 8.2), facecolor="white")
-gs = gridspec.GridSpec(3, 2, figure=fig, height_ratios=[1.05, 1.0, 0.95], hspace=0.42, wspace=0.30,
-                       left=0.09, right=0.96, top=0.95, bottom=0.07)
+fig = plt.figure(figsize=(7.4, 8.4), facecolor="white")
+gs = gridspec.GridSpec(3, 2, figure=fig, height_ratios=[1.05, 1.0, 0.95], hspace=0.45, wspace=0.36,
+                       left=0.11, right=0.96, top=0.95, bottom=0.07)
 
 # (a) Controls & site-matched constituent SAC shifts for Top 5 (Rank 1-5)
 ax = fig.add_subplot(gs[0, 0])
@@ -336,13 +336,13 @@ ax.bar(x5 + 0.5 * bwc, [0 if np.isnan(v) else v for v in swap_s], bwc, color=C_P
 ax.bar(x5 + 1.5 * bwc, sac_best, bwc, color=C_TEAL, edgecolor="#111111", lw=0.35, label="Site-match SAC")
 for i, v in enumerate(swap_s):
     if np.isnan(v):
-        ax.text(x5[i] + 0.5 * bwc, 0.03, "N/T", fontsize=5.0, ha="center", va="bottom", rotation=90, color="#666666")
+        ax.text(x5[i] + 0.5 * bwc, 0.03, "N/T", fontsize=6.4, ha="center", va="bottom", rotation=90, color="#666666")
 ax.set_xticks(x5)
-ax.set_xticklabels(TOP5_LBL, fontsize=7.5)
-ax.set_ylim(-1.82, 1.00)
-ax.text(2 + 0.5 * bwc, -1.66, "−1.63", fontsize=5.0, ha="center", va="top", color=C_PURPLE)
+ax.set_xticklabels(TOP5_LBL, fontsize=8.6)
+ax.set_ylim(-2.35, 1.02)
+ax.text(2 + 0.5 * bwc, -1.66, "−1.63", fontsize=6.4, ha="center", va="top", color=C_PURPLE)
 ax.set_ylabel("Energy / shift (eV)")
-ax.legend(loc="lower left", ncol=2, fontsize=5.5, frameon=True, facecolor="white", framealpha=0.92)
+ax.legend(loc="lower left", ncol=2, fontsize=6.3, frameon=True, facecolor="white", framealpha=0.92)
 plabel(ax, "a", x=-0.19, y=1.04)
 
 # (b) Support-adjusted acidic dissolution potentials (pH 0, a = 1e-6)
@@ -363,7 +363,7 @@ for k, lb in zip(ALL8_PLUS_PD, ALL8_LBL):
     else:
         ax.scatter(u1, u2, c=C_GRAY, s=34, marker="s", edgecolor="#222222", lw=0.4, zorder=4)
     dx, dy = d_off[k]
-    ax.text(u1 + dx, u2 + dy, lb, fontsize=6.1, color="#111111")
+    ax.text(u1 + dx, u2 + dy, lb, fontsize=7.4, color="#111111")
 ax.set_xlim(-1.72, 0.62)
 ax.set_ylim(-2.65, 1.48)
 ax.set_xlabel(r"$U_1$ (V vs. SHE, pH 0)")
@@ -391,13 +391,13 @@ for col_i, (sys_k, title_lbl, ch) in enumerate([
         if len(sub):
             ax.scatter(sub["x_A"], sub["y_A"], c=clr, marker=mk, s=sz, edgecolors="#111111", lw=0.5, label=el, zorder=6)
     cb = fig.colorbar(cf, ax=ax, pad=0.02, fraction=0.048)
-    cb.set_label(r"$V_{\mathrm{loc}} - E_{\mathrm{F}}$ (eV)", fontsize=7.0)
-    cb.ax.tick_params(labelsize=6.5)
+    cb.set_label(r"$V_{\mathrm{loc}} - E_{\mathrm{F}}$ (eV)", fontsize=8.6)
+    cb.ax.tick_params(labelsize=7.8)
     ax.set_aspect("equal")
     ax.set_xlabel("x (Å)")
     ax.set_ylabel("y (Å)")
-    ax.set_title(title_lbl, fontsize=8.3, pad=3)
-    ax.legend(loc="upper right", fontsize=6.0, frameon=True, facecolor="white", framealpha=0.85, handletextpad=0.2)
+    ax.set_title(title_lbl, fontsize=9.6, pad=3)
+    ax.legend(loc="upper right", fontsize=7.2, frameon=True, facecolor="white", framealpha=0.88, handletextpad=0.2)
     plabel(ax, ch, x=-0.19, y=1.05)
 
 # (e, f) Independent-particle RPA optical absorption & EELS (200-1200 nm)
@@ -416,7 +416,7 @@ for col_i, (prefix, ylbl, ch) in enumerate([
     add_rainbow_vis(ax, alpha=0.22, show_text=(col_i == 0), text_y_frac=0.58, text_x=580)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
-    ax.legend(loc="upper right", fontsize=5.8, ncol=2 if col_i == 0 else 1, frameon=True, facecolor="white", framealpha=0.88)
+    ax.legend(loc="upper right", fontsize=6.8, ncol=2 if col_i == 0 else 1, frameon=True, facecolor="white", framealpha=0.90)
     plabel(ax, ch, x=-0.19, y=1.04)
 
 fig.savefig(FIG_OUT / "Fig9_controls_potential_optics.png", dpi=300, facecolor="white")
@@ -426,8 +426,8 @@ print("Saved Fig9_controls_potential_optics.png")
 # ===========================================================================
 # FIGURE S6: 1D Planar-Averaged V_loc(z) - E_F and Auxiliary RPA Optics
 # ===========================================================================
-fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.2), facecolor="white")
-plt.subplots_adjust(left=0.10, right=0.97, top=0.93, bottom=0.10, wspace=0.30, hspace=0.36)
+fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.4), facecolor="white")
+plt.subplots_adjust(left=0.12, right=0.97, top=0.93, bottom=0.11, wspace=0.34, hspace=0.40)
 
 loc1d = pd.read_csv(LOC / "all_locpot_z_vs_EF.csv")
 optS = pd.read_csv(OPT / "figS4_optics_si_200_1200nm.csv")
@@ -444,7 +444,7 @@ ax.set_xlim(0, 1)
 ax.set_ylim(-14.5, 6.8)
 ax.set_xlabel("Fractional coordinate z/c")
 ax.set_ylabel(r"$V_{\mathrm{loc}}(z) - E_{\mathrm{F}}$ (eV)")
-ax.legend(loc="lower left", ncol=2, fontsize=5.2, frameon=True, facecolor="white", framealpha=0.92, bbox_to_anchor=(0.01, 0.01))
+ax.legend(loc="lower left", ncol=2, fontsize=6.6, frameon=True, facecolor="white", framealpha=0.92, bbox_to_anchor=(0.01, 0.01))
 plabel(ax, "a", x=-0.18, y=1.05)
 
 for ax, pref, ylbl, ch in [
