@@ -247,8 +247,8 @@ ax.bar(x5 + bw5, sil_dec, bw5, color=C_RED, edgecolor="#111111", lw=0.4, label=r
 ax.set_xticks(x5)
 ax.set_xticklabels(TOP5_LBL, fontsize=8.6)
 ax.set_ylabel("Energy (eV/pair)")
-ax.set_ylim(-3.65, 1.40)
-ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.2)
+ax.set_ylim(-4.25, 1.38)
+ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.0)
 plabel(ax, "d", x=-0.19, y=1.05)
 
 # (e-g) 76-system core distributions (violin + Top 5 markers)
@@ -339,7 +339,7 @@ for i, v in enumerate(swap_s):
         ax.text(x5[i] + 0.5 * bwc, 0.03, "N/T", fontsize=6.4, ha="center", va="bottom", rotation=90, color="#666666")
 ax.set_xticks(x5)
 ax.set_xticklabels(TOP5_LBL, fontsize=8.6)
-ax.set_ylim(-2.35, 1.02)
+ax.set_ylim(-2.45, 1.05)
 ax.text(2 + 0.5 * bwc, -1.66, "−1.63", fontsize=6.4, ha="center", va="top", color=C_PURPLE)
 ax.set_ylabel("Energy / shift (eV)")
 ax.legend(loc="lower left", ncol=2, fontsize=6.3, frameon=True, facecolor="white", framealpha=0.92)
@@ -408,15 +408,19 @@ for col_i, (prefix, ylbl, ch) in enumerate([
     ("eels", r"EELS $-\mathrm{Im}(1/\varepsilon)$", "f"),
 ]):
     ax = fig.add_subplot(gs[2, col_i])
-    ax.plot(wl, opt9[f"{prefix}_Bare_Si"], color=C_SI, lw=1.35, ls="--", label="Bare Si(111)")
+    ax.plot(wl, opt9[f"{prefix}_Bare_Si"], color=C_SI, lw=1.55, ls="--", label="Bare Si(111)")
     for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
         short = k.replace("_Si", "")
-        ax.plot(wl, opt9[f"{prefix}_{short}"], color=C_RANK[i], lw=1.25, label=f"#{i+1} {lb}")
+        ax.plot(wl, opt9[f"{prefix}_{short}"], color=C_RANK[i], lw=1.45, label=f"#{i+1} {lb}")
     ax.set_xlim(200, 1200)
-    add_rainbow_vis(ax, alpha=0.22, show_text=(col_i == 0), text_y_frac=0.58, text_x=580)
+    if col_i == 0:
+        ax.set_ylim(0.2, 13.6)
+    else:
+        ax.set_ylim(0.032, 0.215)
+    add_rainbow_vis(ax, alpha=0.40, show_text=(col_i == 0), text_y_frac=0.58, text_x=580)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
-    ax.legend(loc="upper right", fontsize=6.8, ncol=2 if col_i == 0 else 1, frameon=True, facecolor="white", framealpha=0.90)
+    ax.legend(loc="upper right", fontsize=6.6, ncol=2, frameon=True, facecolor="white", framealpha=0.92)
     plabel(ax, ch, x=-0.19, y=1.04)
 
 fig.savefig(FIG_OUT / "Fig9_controls_potential_optics.png", dpi=300, facecolor="white")
@@ -441,10 +445,11 @@ for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
     ax.plot(sub["z_frac"], sub["V_minus_EF_eV"], color=C_RANK[i], lw=1.15, label=f"#{i+1} {lb}")
 ax.axhline(0.0, color="#888888", lw=0.5, ls=":")
 ax.set_xlim(0, 1)
-ax.set_ylim(-14.5, 6.8)
+ax.set_ylim(-20.2, 6.8)
 ax.set_xlabel("Fractional coordinate z/c")
 ax.set_ylabel(r"$V_{\mathrm{loc}}(z) - E_{\mathrm{F}}$ (eV)")
-ax.legend(loc="lower left", ncol=2, fontsize=6.6, frameon=True, facecolor="white", framealpha=0.92, bbox_to_anchor=(0.01, 0.01))
+ax.legend(loc="lower center", ncol=3, fontsize=6.2, frameon=True, facecolor="white", framealpha=0.94,
+          columnspacing=0.65, handlelength=1.4, borderpad=0.28)
 plabel(ax, "a", x=-0.18, y=1.05)
 
 for ax, pref, ylbl, ch in [
@@ -452,12 +457,12 @@ for ax, pref, ylbl, ch in [
     (axes[1, 0], "eps1", r"Real dielectric $\varepsilon_1$", "c"),
     (axes[1, 1], "eps2", r"Imag. dielectric $\varepsilon_2$", "d"),
 ]:
-    ax.plot(wlS, optS[f"{pref}_Bare_Si"], color=C_SI, lw=1.25, ls="--", label="Bare Si(111)")
+    ax.plot(wlS, optS[f"{pref}_Bare_Si"], color=C_SI, lw=1.55, ls="--", label="Bare Si(111)")
     for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
         short = k.replace("_Si", "")
-        ax.plot(wlS, optS[f"{pref}_{short}"], color=C_RANK[i], lw=1.15, label=f"#{i+1} {lb}")
+        ax.plot(wlS, optS[f"{pref}_{short}"], color=C_RANK[i], lw=1.45, label=f"#{i+1} {lb}")
     ax.set_xlim(200, 1200)
-    add_rainbow_vis(ax, alpha=0.22, show_text=(ch == "b"), text_y_frac=0.96, text_x=580)
+    add_rainbow_vis(ax, alpha=0.40, show_text=(ch == "b"), text_y_frac=0.96, text_x=580)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
     plabel(ax, ch, x=-0.18, y=1.05)
