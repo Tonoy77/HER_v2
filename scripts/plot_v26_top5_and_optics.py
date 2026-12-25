@@ -417,7 +417,7 @@ for col_i, (prefix, ylbl, ch) in enumerate([
         ax.set_ylim(0.2, 13.6)
     else:
         ax.set_ylim(0.032, 0.215)
-    add_rainbow_vis(ax, alpha=0.40, show_text=(col_i == 0), text_y_frac=0.58, text_x=580)
+    add_rainbow_vis(ax, alpha=0.40, show_text=False)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
     ax.legend(loc="upper right", fontsize=6.6, ncol=2, frameon=True, facecolor="white", framealpha=0.92)
@@ -462,7 +462,7 @@ for ax, pref, ylbl, ch in [
         short = k.replace("_Si", "")
         ax.plot(wlS, optS[f"{pref}_{short}"], color=C_RANK[i], lw=1.45, label=f"#{i+1} {lb}")
     ax.set_xlim(200, 1200)
-    add_rainbow_vis(ax, alpha=0.40, show_text=(ch == "b"), text_y_frac=0.96, text_x=580)
+    add_rainbow_vis(ax, alpha=0.40, show_text=False)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
     plabel(ax, ch, x=-0.18, y=1.05)
