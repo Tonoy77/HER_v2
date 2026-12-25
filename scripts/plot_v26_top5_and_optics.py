@@ -452,19 +452,22 @@ ax.legend(loc="lower center", ncol=3, fontsize=6.2, frameon=True, facecolor="whi
           columnspacing=0.65, handlelength=1.4, borderpad=0.28)
 plabel(ax, "a", x=-0.18, y=1.05)
 
-for ax, pref, ylbl, ch in [
-    (axes[0, 1], "R", "Reflectivity R", "b"),
-    (axes[1, 0], "eps1", r"Real dielectric $\varepsilon_1$", "c"),
-    (axes[1, 1], "eps2", r"Imag. dielectric $\varepsilon_2$", "d"),
+for ax, pref, ylbl, ch, ylim_s, leg_loc in [
+    (axes[0, 1], "R", "Reflectivity R", "b", (0.21, 0.65), "upper right"),
+    (axes[1, 0], "eps1", r"Real dielectric $\varepsilon_1$", "c", (-6.2, 10.8), "lower right"),
+    (axes[1, 1], "eps2", r"Imag. dielectric $\varepsilon_2$", "d", (2.2, 20.8), "upper right"),
 ]:
     ax.plot(wlS, optS[f"{pref}_Bare_Si"], color=C_SI, lw=1.55, ls="--", label="Bare Si(111)")
     for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
         short = k.replace("_Si", "")
         ax.plot(wlS, optS[f"{pref}_{short}"], color=C_RANK[i], lw=1.45, label=f"#{i+1} {lb}")
     ax.set_xlim(200, 1200)
+    ax.set_ylim(*ylim_s)
     add_rainbow_vis(ax, alpha=0.40, show_text=False)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
+    ax.legend(loc=leg_loc, ncol=2, fontsize=6.3, frameon=True, facecolor="white", framealpha=0.92,
+              columnspacing=0.7, handlelength=1.45)
     plabel(ax, ch, x=-0.18, y=1.05)
 
 fig.savefig(FIG_OUT / "FigS6_potential_1d_and_optics.png", dpi=300, facecolor="white")
