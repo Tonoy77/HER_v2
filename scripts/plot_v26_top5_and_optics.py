@@ -18,6 +18,8 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import matplotlib.patches as mpatches
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
@@ -91,45 +93,93 @@ dG_441 = {k: dG_221[k] + SHIFT_441[k] for k in ALL8_PLUS_PD}
 def plabel(ax, ch, x=-0.16, y=1.06):
     ax.text(x, y, f"({ch})", transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom", ha="left")
 
+VIS_CMAP = LinearSegmentedColormap.from_list(
+    "vis_rainbow",
+    ["#6A0DAD", "#0047FF", "#00C8FF", "#00D040", "#FFE600", "#FF7A00", "#D90000"],
+)
+
+def add_rainbow_vis(ax, alpha=0.22, show_text=False, text_y_frac=0.96, text_x=580):
+    y0, y1 = ax.get_ylim()
+    grad = np.linspace(0, 1, 256).reshape(1, -1)
+    ax.imshow(
+        grad,
+        extent=[380, 780, y0, y1],
+        aspect="auto",
+        cmap=VIS_CMAP,
+        alpha=alpha,
+        origin="lower",
+        zorder=0,
+        interpolation="bicubic",
+    )
+    ax.set_ylim(y0, y1)
+    if show_text:
+        ax.text(
+            text_x,
+            y0 + text_y_frac * (y1 - y0),
+            "Visible\n(380–780 nm)",
+            ha="center",
+            va="top",
+            fontsize=5.4,
+            color="#222222",
+            alpha=0.92,
+            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.68),
+            zorder=1,
+        )
+
 # ===========================================================================
 # FIGURE 8: Top-5 Multidimensional Evaluation (4x4x1 Ranked, No Radar Plot!)
 # ===========================================================================
 fig = plt.figure(figsize=(7.2, 7.6), facecolor="white")
 gs = gridspec.GridSpec(3, 6, figure=fig, height_ratios=[1.15, 1.0, 0.9], hspace=0.48, wspace=0.72,
-                       left=0.08, right=0.98, top=0.895, bottom=0.07)
+                       left=0.08, right=0.98, top=0.95, bottom=0.07)
 
-# (a) 4x4x1 ΔG* vs E_form (honest label: metastable vs. silicides!)
+# (a) Uniform Top-5 Selection Map: Refined ΔG* vs. ΔE_pair
 ax = fig.add_subplot(gs[0, :3])
-ax.axhspan(-0.10, 0.10, color=C_GREEN, alpha=0.11, zorder=0)
-ax.axvspan(-2.0, 0.0, ymin=0.0, ymax=1.0, color="#D4EFDF", alpha=0.22, zorder=0)
-ax.axhline(0.0, color="#555555", lw=0.6, ls=":")
-ax.axhline(-0.10, color=C_GREEN, lw=0.6, ls="--", alpha=0.7)
-ax.axhline(0.10, color=C_GREEN, lw=0.6, ls="--", alpha=0.7)
-ax.axvline(0.0, color="#222222", lw=0.85, ls="--")
+sel_rect = mpatches.Rectangle(
+    (-2.55, -0.10), 2.55, 0.20,
+    facecolor=C_GREEN, alpha=0.13, edgecolor="#1E8449", lw=1.0, ls="--", zorder=1
+)
+ax.add_patch(sel_rect)
+ax.axhline(0.0, color="#555555", lw=0.6, ls=":", zorder=2)
+ax.axvline(0.0, color="#222222", lw=0.85, ls="--", zorder=2)
 
 offsets_a = {
-    "Zn_Os_Si": (0.06, 0.012), "Zr_Ni_Si": (0.07, 0.008), "Co_Cu_Si": (-0.52, 0.005),
-    "Mn_Cu_Si": (0.07, -0.010), "Zr_Nb_Si": (-0.36, -0.032), "Cu_Ag_Si": (-0.56, -0.002),
-    "Zr_Fe_Si": (0.07, 0.006), "Cu_Ce_Si": (0.08, -0.020), "Zn_Pd_Si": (0.07, -0.008),
+    "Zn_Os_Si": (0.08, 0.018, "left"),
+    "Zr_Ni_Si": (-0.02, 0.028, "left"),
+    "Co_Cu_Si": (0.08, -0.002, "left"),
+    "Mn_Cu_Si": (0.08, -0.008, "left"),
+    "Zr_Nb_Si": (0.08, -0.004, "left"),
+    "Cu_Ag_Si": (-0.08, 0.000, "right"),
+    "Zr_Fe_Si": (0.09, 0.000, "left"),
+    "Cu_Ce_Si": (-0.09, 0.004, "right"),
+    "Zn_Pd_Si": (0.09, 0.000, "left"),
 }
 for k, lb in zip(ALL8_PLUS_PD, ALL8_LBL):
-    ef = float(st.loc[k, "Ef"])
+    ep = float(st.loc[k, "pair"])
     dg = dG_441[k]
     if k in TOP5:
         ci = TOP5.index(k)
-        ax.scatter(ef, dg, c=C_RANK[ci], s=52, marker="o", edgecolors="#111111", linewidths=0.55, zorder=5)
+        ax.scatter(ep, dg, c=C_RANK[ci], s=52, marker="o", edgecolors="#111111", linewidths=0.55, zorder=5)
     elif k in ("Cu_Ce_Si", "Zn_Pd_Si"):
-        ax.scatter(ef, dg, c=C_PURPLE if k == "Zn_Pd_Si" else C_ORANGE, s=44, marker="D", edgecolors="#111111", linewidths=0.5, zorder=4)
+        ax.scatter(ep, dg, c=C_PURPLE if k == "Zn_Pd_Si" else C_ORANGE, s=44, marker="D", edgecolors="#111111", linewidths=0.5, zorder=4)
     else:
-        ax.scatter(ef, dg, c=C_GRAY, s=36, marker="s", edgecolors="#222222", linewidths=0.4, zorder=4)
-    dx, dy = offsets_a[k]
-    ax.text(ef + dx, dg + dy, lb, fontsize=6.4, color="#111111", va="center")
+        ax.scatter(ep, dg, c=C_GRAY, s=38, marker="s", edgecolors="#222222", linewidths=0.45, zorder=4)
+    dx, dy, ha = offsets_a[k]
+    ax.text(ep + dx, dg + dy, lb, fontsize=6.3, color="#111111", va="center", ha=ha, zorder=6)
 
-ax.text(-1.82, 0.19, "Exothermic vs. bulk elements\n(metastable vs. silicides)", fontsize=6.1, color="#1E8449",
-        bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#1E8449", alpha=0.85, lw=0.5))
-ax.set_xlim(-1.90, 1.35)
-ax.set_ylim(-0.27, 0.24)
-ax.set_xlabel(r"$E_{\mathrm{form}}$ vs. bulk metals (eV/pair)")
+ax.text(-2.46, 0.086, "Selection box:\n" + r"$\Delta E_{\mathrm{pair}} < 0,\;|\Delta G^*| \leq 0.10\ \mathrm{eV}$",
+        fontsize=5.6, color="#1E8449", va="top", ha="left",
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#1E8449", alpha=0.86, lw=0.5), zorder=3)
+
+leg_a = [
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=C_RANK[0], markeredgecolor="#111111", markersize=5.5, label="Top 5 selected"),
+    Line2D([0], [0], marker="s", color="none", markerfacecolor=C_GRAY, markeredgecolor="#222222", markersize=5.0, label=r"Exits $\pm 0.10$ ($4{\times}4{\times}1$)"),
+    Line2D([0], [0], marker="D", color="none", markerfacecolor=C_ORANGE, markeredgecolor="#111111", markersize=5.0, label=r"Excluded ($\Delta E_{\mathrm{pair}} > 0$)"),
+]
+ax.legend(handles=leg_a, loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=5.7, handletextpad=0.35)
+ax.set_xlim(-2.55, 2.05)
+ax.set_ylim(-0.27, 0.23)
+ax.set_xlabel(r"$\Delta E_{\mathrm{pair}}$ vs. isolated SACs (eV/pair)")
 ax.set_ylabel(r"Refined $\Delta G^*$ (eV)")
 plabel(ax, "a", x=-0.19, y=1.05)
 
@@ -159,14 +209,18 @@ rx = [0.0, 0.85, 1.15, 2.0, 2.3, 3.15]
 for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
     dg = dG_441[k]
     ry = [0.0, 0.0, dg, dg, 0.0, 0.0]
-    ax.plot(rx, ry, color=C_RANK[i], lw=1.65, label=f"#{i+1} {lb} ({dg:+.3f} eV)")
-ax.plot(rx, [0.0, 0.0, -0.090, -0.090, 0.0, 0.0], color="#333333", ls="--", lw=1.2, label="Pt(111) lit. (−0.090 eV)")
+    lw = 2.2 if k == "Zr_Nb_Si" else 1.65
+    zo = 4 if k == "Zr_Nb_Si" else 3
+    ax.plot(rx, ry, color=C_RANK[i], lw=lw, zorder=zo, label=f"#{i+1} {lb} ({dg:+.3f} eV)")
+ax.plot(rx, [0.0, 0.0, -0.090, -0.090, 0.0, 0.0], color="#111111", ls=(0, (3, 2)), lw=1.35, zorder=5,
+        label="Pt(111) lit. (−0.090 eV)")
 ax.set_xticks([0.42, 1.57, 2.72])
 ax.set_xticklabels([r"H$^+$ + e$^-$", "H*", r"$\frac{1}{2}$H$_2$"], fontsize=8.5)
 ax.set_ylabel(r"$\Delta G$ (eV)")
-ax.set_ylim(-0.145, 0.065)
-ax.axhline(0.0, color="#888888", lw=0.5)
-ax.legend(loc="lower center", ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=6.0)
+ax.set_ylim(-0.185, 0.058)
+ax.axhline(0.0, color="#888888", lw=0.5, zorder=1)
+ax.legend(loc="lower center", ncol=2, frameon=True, facecolor="white", framealpha=0.94, fontsize=5.8,
+          columnspacing=1.0, handlelength=1.8, borderpad=0.35)
 plabel(ax, "c", x=-0.19, y=1.05)
 
 # (d) Pairing energy & Silicide decomposition for Top 5
@@ -210,12 +264,11 @@ for idx_v, (ch, arr, tvals, ylbl) in enumerate(violin_specs):
     ax.set_xticks([0])
     ax.set_xticklabels(["Core (n = 76)"], fontsize=7.6)
     ax.set_ylabel(ylbl)
+    if idx_v == 0:
+        ax.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=5.6,
+                  handletextpad=0.25, borderpad=0.28, labelspacing=0.22)
     plabel(ax, ch, x=-0.28, y=1.06)
 
-fig.legend(
-    handles=[mpatches.Patch(color=C_RANK[i], label=f"#{i+1} {TOP5_LBL[i]}") for i in range(5)],
-    loc="upper center", ncol=5, bbox_to_anchor=(0.52, 0.988), frameon=False, fontsize=7.8,
-)
 fig.savefig(FIG_OUT / "Fig8_top5_multidimensional.png", dpi=300, facecolor="white")
 plt.close(fig)
 print("Saved Fig8_top5_multidimensional.png")
@@ -339,12 +392,12 @@ for col_i, (prefix, ylbl, ch) in enumerate([
     ("eels", r"EELS $-\mathrm{Im}(1/\varepsilon)$", "f"),
 ]):
     ax = fig.add_subplot(gs[2, col_i])
-    ax.axvspan(380, 780, color="#FFF3CD", alpha=0.55, zorder=0, label="Visible" if col_i == 0 else None)
     ax.plot(wl, opt9[f"{prefix}_Bare_Si"], color=C_SI, lw=1.35, ls="--", label="Bare Si(111)")
     for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
         short = k.replace("_Si", "")
         ax.plot(wl, opt9[f"{prefix}_{short}"], color=C_RANK[i], lw=1.25, label=f"#{i+1} {lb}")
     ax.set_xlim(200, 1200)
+    add_rainbow_vis(ax, alpha=0.22, show_text=(col_i == 0), text_y_frac=0.58, text_x=580)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
     ax.legend(loc="upper right", fontsize=5.8, ncol=2 if col_i == 0 else 1, frameon=True, facecolor="white", framealpha=0.88)
@@ -383,12 +436,12 @@ for ax, pref, ylbl, ch in [
     (axes[1, 0], "eps1", r"Real dielectric $\varepsilon_1$", "c"),
     (axes[1, 1], "eps2", r"Imag. dielectric $\varepsilon_2$", "d"),
 ]:
-    ax.axvspan(380, 780, color="#FFF3CD", alpha=0.50, zorder=0)
     ax.plot(wlS, optS[f"{pref}_Bare_Si"], color=C_SI, lw=1.25, ls="--", label="Bare Si(111)")
     for i, (k, lb) in enumerate(zip(TOP5, TOP5_LBL)):
         short = k.replace("_Si", "")
         ax.plot(wlS, optS[f"{pref}_{short}"], color=C_RANK[i], lw=1.15, label=f"#{i+1} {lb}")
     ax.set_xlim(200, 1200)
+    add_rainbow_vis(ax, alpha=0.22, show_text=(ch == "b"), text_y_frac=0.96, text_x=580)
     ax.set_xlabel("Wavelength (nm)")
     ax.set_ylabel(ylbl)
     plabel(ax, ch, x=-0.18, y=1.05)
